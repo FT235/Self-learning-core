@@ -1,0 +1,19 @@
+name: Unzip Handoff
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip and commit
+        run: |
+          unzip -o selc_codex_handoff.zip
+          rm selc_codex_handoff.zip
+          rm .github/workflows/unzip.yml
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add -A
+          git commit -m "Unzip SELC Step 3.9 handoff"
+          git push
