@@ -1,0 +1,459 @@
+................................................F.............F......F.F [ 84%]
+F.F.....FF.FF                                                            [100%]
+=================================== FAILURES ===================================
+_____________________ test_budget_caps_all_testbeds[lotka] _____________________
+
+family = 'lotka'
+
+    @pytest.mark.parametrize('family',['logistic','lotka','sphere','rosenbrock'])
+    def test_budget_caps_all_testbeds(family):
+>       r=run_task(Task(family,4),7,work_limit=12000,attempt_limit=5,verify_reserve=3000)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_step3_2.py:35: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+selc/discoverer.py:260: in run_task
+    step(state,data,policy,rng_factory(seed),search,forced='restart' if method=='random' else None)
+selc/discoverer.py:216: in step
+    rules=generate(state,prepared.task,action,rng_factory(1,k))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+selc/discoverer.py:102: in generate
+    if action=='restart': return tuple(polynomial_tree(task.terminals,rng) if rng.random()<.65 else random_tree(task.terminals,rng) for _ in range(task.outputs))
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+selc/discoverer.py:102: in <genexpr>
+    if action=='restart': return tuple(polynomial_tree(task.terminals,rng) if rng.random()<.65 else random_tree(task.terminals,rng) for _ in range(task.outputs))
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+names = ('x', 'y'), rng = Generator(PCG64) at 0x7F5D6EA32340
+
+    def polynomial_tree(names,rng):
+        """Generic grammar production: one or two weighted degree 1/2 monomials.
+        No target family, true parameters, or optimum enters this generator."""
+        linear=[var(v) for v in names]
+        quadratic=[binary('*',var(a),var(b)) for a,b in combinations_with_replacement(names,2)]
+        monomials=linear+quadratic
+        if rng.random()<.4:
+            chosen=[pick(linear if rng.random()<.8 else quadratic,rng)]
+        elif rng.random()<.8:
+            chosen=[pick(linear,rng),pick(quadratic,rng)]
+        else:
+            chosen=[monomials[int(i)] for i in rng.choice(len(monomials),size=2,replace=False)]
+        terms=[binary('*',const(pick(GRID,rng)),m) for m in chosen]
+>       return terms[0] if n==1 else binary('+',*terms)
+                           ^
+E       NameError: name 'n' is not defined
+
+selc/discoverer.py:35: NameError
+__________________________ test_five_actions[restart] __________________________
+
+action = 'restart'
+
+    @pytest.mark.parametrize('action',ACTIONS)
+    def test_five_actions(action):
+        s=sample_state(); t=Task('logistic',1); before=deepcopy(s)
+>       out=generate(s,t,action,np.random.default_rng(7)); assert len(out)==1 and out[0].nodes>0
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_step3_2.py:75: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+selc/discoverer.py:102: in generate
+    if action=='restart': return tuple(polynomial_tree(task.terminals,rng) if rng.random()<.65 else random_tree(task.terminals,rng) for _ in range(task.outputs))
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+selc/discoverer.py:102: in <genexpr>
+    if action=='restart': return tuple(polynomial_tree(task.terminals,rng) if rng.random()<.65 else random_tree(task.terminals,rng) for _ in range(task.outputs))
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+names = ('x',), rng = Generator(PCG64) at 0x7F5D6E864AC0
+
+    def polynomial_tree(names,rng):
+        """Generic grammar production: one or two weighted degree 1/2 monomials.
+        No target family, true parameters, or optimum enters this generator."""
+        linear=[var(v) for v in names]
+        quadratic=[binary('*',var(a),var(b)) for a,b in combinations_with_replacement(names,2)]
+        monomials=linear+quadratic
+        if rng.random()<.4:
+            chosen=[pick(linear if rng.random()<.8 else quadratic,rng)]
+        elif rng.random()<.8:
+            chosen=[pick(linear,rng),pick(quadratic,rng)]
+        else:
+            chosen=[monomials[int(i)] for i in rng.choice(len(monomials),size=2,replace=False)]
+        terms=[binary('*',const(pick(GRID,rng)),m) for m in chosen]
+>       return terms[0] if n==1 else binary('+',*terms)
+                           ^
+E       NameError: name 'n' is not defined
+
+selc/discoverer.py:35: NameError
+_____________ test_rejected_update_rolls_back_with_real_validation _____________
+
+    def test_rejected_update_rolls_back_with_real_validation():
+        m=MetaEvolver(('logistic','lotka'),tolerance=.2); s=sample_state(); z=context(s); proposals,_=supported_proposal(m,z)
+        old=deepcopy(m.policies)
+>       ok,pairs,detail=m.verify_and_commit(proposals,[(Task(e,900),10) for e in m.environments],12000,4)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_step3_2.py:144: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+selc/meta_evolver.py:131: in verify_and_commit
+    a=runner(t,seed,policy_from(old),work_limit=work_limit,attempt_limit=attempt_limit)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+selc/discoverer.py:260: in run_task
+    step(state,data,policy,rng_factory(seed),search,forced='restart' if method=='random' else None)
+selc/discoverer.py:216: in step
+    rules=generate(state,prepared.task,action,rng_factory(1,k))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+selc/discoverer.py:102: in generate
+    if action=='restart': return tuple(polynomial_tree(task.terminals,rng) if rng.random()<.65 else random_tree(task.terminals,rng) for _ in range(task.outputs))
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+selc/discoverer.py:102: in <genexpr>
+    if action=='restart': return tuple(polynomial_tree(task.terminals,rng) if rng.random()<.65 else random_tree(task.terminals,rng) for _ in range(task.outputs))
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+names = ('x',), rng = Generator(PCG64) at 0x7F5D6E865A80
+
+    def polynomial_tree(names,rng):
+        """Generic grammar production: one or two weighted degree 1/2 monomials.
+        No target family, true parameters, or optimum enters this generator."""
+        linear=[var(v) for v in names]
+        quadratic=[binary('*',var(a),var(b)) for a,b in combinations_with_replacement(names,2)]
+        monomials=linear+quadratic
+        if rng.random()<.4:
+            chosen=[pick(linear if rng.random()<.8 else quadratic,rng)]
+        elif rng.random()<.8:
+            chosen=[pick(linear,rng),pick(quadratic,rng)]
+        else:
+            chosen=[monomials[int(i)] for i in rng.choice(len(monomials),size=2,replace=False)]
+        terms=[binary('*',const(pick(GRID,rng)),m) for m in chosen]
+>       return terms[0] if n==1 else binary('+',*terms)
+                           ^
+E       NameError: name 'n' is not defined
+
+selc/discoverer.py:35: NameError
+______________ test_training_probe_counts_and_no_saved_equations _______________
+
+    def test_training_probe_counts_and_no_saved_equations():
+>       m=MetaEvolver(('logistic','lotka')); counts,work,a=training_probe(Task('logistic',3),20,m,20000,14,2500)
+                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_step3_2.py:164: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+selc/meta_evolver.py:157: in training_probe
+    for _ in range(4): step(state,data,meta.policy,rng_factory(seed),ledger)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+selc/discoverer.py:216: in step
+    rules=generate(state,prepared.task,action,rng_factory(1,k))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+selc/discoverer.py:102: in generate
+    if action=='restart': return tuple(polynomial_tree(task.terminals,rng) if rng.random()<.65 else random_tree(task.terminals,rng) for _ in range(task.outputs))
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+selc/discoverer.py:102: in <genexpr>
+    if action=='restart': return tuple(polynomial_tree(task.terminals,rng) if rng.random()<.65 else random_tree(task.terminals,rng) for _ in range(task.outputs))
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+names = ('x',), rng = Generator(PCG64) at 0x7F5D6E866B20
+
+    def polynomial_tree(names,rng):
+        """Generic grammar production: one or two weighted degree 1/2 monomials.
+        No target family, true parameters, or optimum enters this generator."""
+        linear=[var(v) for v in names]
+        quadratic=[binary('*',var(a),var(b)) for a,b in combinations_with_replacement(names,2)]
+        monomials=linear+quadratic
+        if rng.random()<.4:
+            chosen=[pick(linear if rng.random()<.8 else quadratic,rng)]
+        elif rng.random()<.8:
+            chosen=[pick(linear,rng),pick(quadratic,rng)]
+        else:
+            chosen=[monomials[int(i)] for i in rng.choice(len(monomials),size=2,replace=False)]
+        terms=[binary('*',const(pick(GRID,rng)),m) for m in chosen]
+>       return terms[0] if n==1 else binary('+',*terms)
+                           ^
+E       NameError: name 'n' is not defined
+
+selc/discoverer.py:35: NameError
+___________________ test_reproducibility_and_disjoint_splits ___________________
+
+    def test_reproducibility_and_disjoint_splits():
+        t=Task('sphere',5); assert not np.array_equal(t.starts('fit'),t.starts('test'))
+>       a=run_task(t,11,work_limit=12000,attempt_limit=6,verify_reserve=3000); b=run_task(t,11,work_limit=12000,attempt_limit=6,verify_reserve=3000)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_step3_2.py:171: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+selc/discoverer.py:260: in run_task
+    step(state,data,policy,rng_factory(seed),search,forced='restart' if method=='random' else None)
+selc/discoverer.py:216: in step
+    rules=generate(state,prepared.task,action,rng_factory(1,k))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+selc/discoverer.py:102: in generate
+    if action=='restart': return tuple(polynomial_tree(task.terminals,rng) if rng.random()<.65 else random_tree(task.terminals,rng) for _ in range(task.outputs))
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+selc/discoverer.py:102: in <genexpr>
+    if action=='restart': return tuple(polynomial_tree(task.terminals,rng) if rng.random()<.65 else random_tree(task.terminals,rng) for _ in range(task.outputs))
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+names = ('g', 'm', 'd'), rng = Generator(PCG64) at 0x7F5D6E867920
+
+    def polynomial_tree(names,rng):
+        """Generic grammar production: one or two weighted degree 1/2 monomials.
+        No target family, true parameters, or optimum enters this generator."""
+        linear=[var(v) for v in names]
+        quadratic=[binary('*',var(a),var(b)) for a,b in combinations_with_replacement(names,2)]
+        monomials=linear+quadratic
+        if rng.random()<.4:
+            chosen=[pick(linear if rng.random()<.8 else quadratic,rng)]
+        elif rng.random()<.8:
+            chosen=[pick(linear,rng),pick(quadratic,rng)]
+        else:
+            chosen=[monomials[int(i)] for i in rng.choice(len(monomials),size=2,replace=False)]
+        terms=[binary('*',const(pick(GRID,rng)),m) for m in chosen]
+>       return terms[0] if n==1 else binary('+',*terms)
+                           ^
+E       NameError: name 'n' is not defined
+
+selc/discoverer.py:35: NameError
+______________________ test_generic_polynomial_generation ______________________
+
+    def test_generic_polynomial_generation():
+        rng=np.random.default_rng(14)
+        for f in ('logistic','lotka','sphere','rosenbrock'):
+            t=Task(f,13)
+            for _ in range(40):
+>               rules=tuple(polynomial_tree(t.terminals,rng) for _ in range(t.outputs))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_step3_4.py:15: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_step3_4.py:15: in <genexpr>
+    rules=tuple(polynomial_tree(t.terminals,rng) for _ in range(t.outputs))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+names = ('x',), rng = Generator(PCG64) at 0x7F5D6E800900
+
+    def polynomial_tree(names,rng):
+        """Generic grammar production: one or two weighted degree 1/2 monomials.
+        No target family, true parameters, or optimum enters this generator."""
+        linear=[var(v) for v in names]
+        quadratic=[binary('*',var(a),var(b)) for a,b in combinations_with_replacement(names,2)]
+        monomials=linear+quadratic
+        if rng.random()<.4:
+            chosen=[pick(linear if rng.random()<.8 else quadratic,rng)]
+        elif rng.random()<.8:
+            chosen=[pick(linear,rng),pick(quadratic,rng)]
+        else:
+            chosen=[monomials[int(i)] for i in rng.choice(len(monomials),size=2,replace=False)]
+        terms=[binary('*',const(pick(GRID,rng)),m) for m in chosen]
+>       return terms[0] if n==1 else binary('+',*terms)
+                           ^
+E       NameError: name 'n' is not defined
+
+selc/discoverer.py:35: NameError
+___________ test_long_pair_symmetry_isolation_and_exact_branch_cost ____________
+
+    def test_long_pair_symmetry_isolation_and_exact_branch_cost():
+        t=Task('logistic',3); d=prepare(t,Ledger(30000)); s=sample(); old=deepcopy(s)
+>       a=audit_pair(s,d,'point','restart',UNIFORM,17,9000,Budget(18000)); b=audit_pair(s,d,'restart','point',UNIFORM,17,9000,Budget(18000))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_step3_4.py:56: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+selc/meta_evolver.py:61: in audit_pair
+    d,work=paired_rollout(state,action,reference,rollout,seed,horizon,outer)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+selc/causal.py:60: in paired_rollout
+    ya,wa=branch(action)
+          ^^^^^^^^^^^^^^
+selc/causal.py:56: in branch
+    y=float(rollout(deepcopy(snapshot),a,rng,b))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+selc/meta_evolver.py:55: in rollout
+    step(clone,prepared,policy,rng,ledger)
+selc/discoverer.py:216: in step
+    rules=generate(state,prepared.task,action,rng_factory(1,k))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+selc/discoverer.py:102: in generate
+    if action=='restart': return tuple(polynomial_tree(task.terminals,rng) if rng.random()<.65 else random_tree(task.terminals,rng) for _ in range(task.outputs))
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+selc/discoverer.py:102: in <genexpr>
+    if action=='restart': return tuple(polynomial_tree(task.terminals,rng) if rng.random()<.65 else random_tree(task.terminals,rng) for _ in range(task.outputs))
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+names = ('x',), rng = Generator(PCG64) at 0x7F5D6E801460
+
+    def polynomial_tree(names,rng):
+        """Generic grammar production: one or two weighted degree 1/2 monomials.
+        No target family, true parameters, or optimum enters this generator."""
+        linear=[var(v) for v in names]
+        quadratic=[binary('*',var(a),var(b)) for a,b in combinations_with_replacement(names,2)]
+        monomials=linear+quadratic
+        if rng.random()<.4:
+            chosen=[pick(linear if rng.random()<.8 else quadratic,rng)]
+        elif rng.random()<.8:
+            chosen=[pick(linear,rng),pick(quadratic,rng)]
+        else:
+            chosen=[monomials[int(i)] for i in rng.choice(len(monomials),size=2,replace=False)]
+        terms=[binary('*',const(pick(GRID,rng)),m) for m in chosen]
+>       return terms[0] if n==1 else binary('+',*terms)
+                           ^
+E       NameError: name 'n' is not defined
+
+selc/discoverer.py:35: NameError
+_____________________ test_balanced_preassignment_and_caps _____________________
+
+    def test_balanced_preassignment_and_caps():
+        m=MetaEvolver(); t=Task('logistic',18)
+>       counts,work,a=balanced_training_probe(t,7,m,'point')
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_step3_4.py:62: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+selc/meta_evolver.py:185: in balanced_training_probe
+    audit=audit_pair(state,data,action,REFERENCE,meta.policy,seed+100000,horizon,outer,attempt_cap=branch_attempts)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+selc/meta_evolver.py:61: in audit_pair
+    d,work=paired_rollout(state,action,reference,rollout,seed,horizon,outer)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+selc/causal.py:61: in paired_rollout
+    yr,wr=branch(reference)
+          ^^^^^^^^^^^^^^^^^
+selc/causal.py:56: in branch
+    y=float(rollout(deepcopy(snapshot),a,rng,b))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+selc/meta_evolver.py:52: in rollout
+    step(clone,prepared,policy,rng,ledger,forced=forced)
+selc/discoverer.py:216: in step
+    rules=generate(state,prepared.task,action,rng_factory(1,k))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+selc/discoverer.py:102: in generate
+    if action=='restart': return tuple(polynomial_tree(task.terminals,rng) if rng.random()<.65 else random_tree(task.terminals,rng) for _ in range(task.outputs))
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+selc/discoverer.py:102: in <genexpr>
+    if action=='restart': return tuple(polynomial_tree(task.terminals,rng) if rng.random()<.65 else random_tree(task.terminals,rng) for _ in range(task.outputs))
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+names = ('x',), rng = Generator(PCG64) at 0x7F5D6E8025E0
+
+    def polynomial_tree(names,rng):
+        """Generic grammar production: one or two weighted degree 1/2 monomials.
+        No target family, true parameters, or optimum enters this generator."""
+        linear=[var(v) for v in names]
+        quadratic=[binary('*',var(a),var(b)) for a,b in combinations_with_replacement(names,2)]
+        monomials=linear+quadratic
+        if rng.random()<.4:
+            chosen=[pick(linear if rng.random()<.8 else quadratic,rng)]
+        elif rng.random()<.8:
+            chosen=[pick(linear,rng),pick(quadratic,rng)]
+        else:
+            chosen=[monomials[int(i)] for i in rng.choice(len(monomials),size=2,replace=False)]
+        terms=[binary('*',const(pick(GRID,rng)),m) for m in chosen]
+>       return terms[0] if n==1 else binary('+',*terms)
+                           ^
+E       NameError: name 'n' is not defined
+
+selc/discoverer.py:35: NameError
+________________ test_discovery_affine_invariance[sphere-1e-10] ________________
+
+f = 'sphere', scale = 1e-10
+
+    @pytest.mark.parametrize('f,scale',[('sphere',1e-10),('rosenbrock',1e10)])
+    def test_discovery_affine_invariance(f,scale):
+>       a=run_task(Task(f,8),19,work_limit=30000,attempt_limit=12)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_step3_4.py:76: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+selc/discoverer.py:260: in run_task
+    step(state,data,policy,rng_factory(seed),search,forced='restart' if method=='random' else None)
+selc/discoverer.py:216: in step
+    rules=generate(state,prepared.task,action,rng_factory(1,k))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+selc/discoverer.py:102: in generate
+    if action=='restart': return tuple(polynomial_tree(task.terminals,rng) if rng.random()<.65 else random_tree(task.terminals,rng) for _ in range(task.outputs))
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+selc/discoverer.py:102: in <genexpr>
+    if action=='restart': return tuple(polynomial_tree(task.terminals,rng) if rng.random()<.65 else random_tree(task.terminals,rng) for _ in range(task.outputs))
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+names = ('g', 'm', 'd'), rng = Generator(PCG64) at 0x7F5D6E8034C0
+
+    def polynomial_tree(names,rng):
+        """Generic grammar production: one or two weighted degree 1/2 monomials.
+        No target family, true parameters, or optimum enters this generator."""
+        linear=[var(v) for v in names]
+        quadratic=[binary('*',var(a),var(b)) for a,b in combinations_with_replacement(names,2)]
+        monomials=linear+quadratic
+        if rng.random()<.4:
+            chosen=[pick(linear if rng.random()<.8 else quadratic,rng)]
+        elif rng.random()<.8:
+            chosen=[pick(linear,rng),pick(quadratic,rng)]
+        else:
+            chosen=[monomials[int(i)] for i in rng.choice(len(monomials),size=2,replace=False)]
+        terms=[binary('*',const(pick(GRID,rng)),m) for m in chosen]
+>       return terms[0] if n==1 else binary('+',*terms)
+                           ^
+E       NameError: name 'n' is not defined
+
+selc/discoverer.py:35: NameError
+__________ test_discovery_affine_invariance[rosenbrock-10000000000.0] __________
+
+f = 'rosenbrock', scale = 10000000000.0
+
+    @pytest.mark.parametrize('f,scale',[('sphere',1e-10),('rosenbrock',1e10)])
+    def test_discovery_affine_invariance(f,scale):
+>       a=run_task(Task(f,8),19,work_limit=30000,attempt_limit=12)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_step3_4.py:76: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+selc/discoverer.py:260: in run_task
+    step(state,data,policy,rng_factory(seed),search,forced='restart' if method=='random' else None)
+selc/discoverer.py:216: in step
+    rules=generate(state,prepared.task,action,rng_factory(1,k))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+selc/discoverer.py:102: in generate
+    if action=='restart': return tuple(polynomial_tree(task.terminals,rng) if rng.random()<.65 else random_tree(task.terminals,rng) for _ in range(task.outputs))
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+selc/discoverer.py:102: in <genexpr>
+    if action=='restart': return tuple(polynomial_tree(task.terminals,rng) if rng.random()<.65 else random_tree(task.terminals,rng) for _ in range(task.outputs))
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+names = ('g', 'm', 'd'), rng = Generator(PCG64) at 0x7F5D6E6B4120
+
+    def polynomial_tree(names,rng):
+        """Generic grammar production: one or two weighted degree 1/2 monomials.
+        No target family, true parameters, or optimum enters this generator."""
+        linear=[var(v) for v in names]
+        quadratic=[binary('*',var(a),var(b)) for a,b in combinations_with_replacement(names,2)]
+        monomials=linear+quadratic
+        if rng.random()<.4:
+            chosen=[pick(linear if rng.random()<.8 else quadratic,rng)]
+        elif rng.random()<.8:
+            chosen=[pick(linear,rng),pick(quadratic,rng)]
+        else:
+            chosen=[monomials[int(i)] for i in rng.choice(len(monomials),size=2,replace=False)]
+        terms=[binary('*',const(pick(GRID,rng)),m) for m in chosen]
+>       return terms[0] if n==1 else binary('+',*terms)
+                           ^
+E       NameError: name 'n' is not defined
+
+selc/discoverer.py:35: NameError
+=========================== short test summary info ============================
+FAILED tests/test_step3_2.py::test_budget_caps_all_testbeds[lotka] - NameError: name 'n' is not defined
+FAILED tests/test_step3_2.py::test_five_actions[restart] - NameError: name 'n' is not defined
+FAILED tests/test_step3_2.py::test_rejected_update_rolls_back_with_real_validation - NameError: name 'n' is not defined
+FAILED tests/test_step3_2.py::test_training_probe_counts_and_no_saved_equations - NameError: name 'n' is not defined
+FAILED tests/test_step3_2.py::test_reproducibility_and_disjoint_splits - NameError: name 'n' is not defined
+FAILED tests/test_step3_4.py::test_generic_polynomial_generation - NameError: name 'n' is not defined
+FAILED tests/test_step3_4.py::test_long_pair_symmetry_isolation_and_exact_branch_cost - NameError: name 'n' is not defined
+FAILED tests/test_step3_4.py::test_balanced_preassignment_and_caps - NameError: name 'n' is not defined
+FAILED tests/test_step3_4.py::test_discovery_affine_invariance[sphere-1e-10] - NameError: name 'n' is not defined
+FAILED tests/test_step3_4.py::test_discovery_affine_invariance[rosenbrock-10000000000.0] - NameError: name 'n' is not defined
+10 failed, 75 passed in 1.62s

@@ -1,0 +1,194 @@
+SELC Step 3.4 | deterministic equal-cap pilot | NOT a confirmatory benchmark
+families=('logistic', 'lotka', 'sphere', 'rosenbrock') train=48 validation=16 sealed_test=16
+train caps: work=80000, attempts=32; validation/test caps: work=100000, attempts=96; paired branch work=9000; branch attempt cap=8
+work=N_attempt+N_f+N_ODE+N_AST; unsuccessful runs charged full caps in primary costs
+ODE success: held-out trajectory MSE <= 0.001; OPT success: held-out normalized target shortfall <= 0.08
+OPT target=min(-0.15, best initial probe normalized value); no hidden optimum supplied
+Training allocations are equal caps; fixed baselines cannot adapt by definition.
+training completed: Random Symbolic Search; charged=315583; actual=315583
+training completed: Fixed-Policy GP; charged=306629; actual=306629
+assigned logistic 21000: action=point, supported=True
+audit logistic 21000: contrast=0.0, work=4696, reserved=18000, branches=(2152, 2544)
+assigned logistic 21001: action=delete, supported=True
+audit logistic 21001: contrast=0.0, work=1552, reserved=18000, branches=(904, 648)
+assigned logistic 21002: action=crossover, supported=True
+audit logistic 21002: contrast=-0.12617574019642275, work=7280, reserved=18000, branches=(3544, 3736)
+assigned logistic 21003: action=point, supported=True
+audit logistic 21003: contrast=0.0, work=6672, reserved=18000, branches=(3136, 3536)
+assigned logistic 21004: action=delete, supported=True
+audit logistic 21004: contrast=0.0, work=2876, reserved=18000, branches=(1542, 1334)
+assigned logistic 21005: action=crossover, supported=True
+audit logistic 21005: contrast=0.0, work=5664, reserved=18000, branches=(2736, 2928)
+assigned logistic 21006: action=point, supported=True
+audit logistic 21006: contrast=-0.06605385340079084, work=6526, reserved=18000, branches=(3286, 3240)
+assigned logistic 21007: action=delete, supported=True
+audit logistic 21007: contrast=0.026118663460796276, work=3392, reserved=18000, branches=(1640, 1752)
+assigned logistic 21008: action=crossover, supported=True
+audit logistic 21008: contrast=0.0, work=5264, reserved=18000, branches=(2136, 3128)
+assigned logistic 21009: action=point, supported=True
+audit logistic 21009: contrast=0.0, work=7324, reserved=18000, branches=(3662, 3662)
+assigned logistic 21010: action=delete, supported=True
+audit logistic 21010: contrast=0.0355914147969119, work=3160, reserved=18000, branches=(1928, 1232)
+assigned logistic 21011: action=crossover, supported=True
+audit logistic 21011: contrast=0.0, work=2856, reserved=18000, branches=(1624, 1232)
+assigned lotka 21000: action=point, supported=True
+audit lotka 21000: contrast=0.07726907172284347, work=11400, reserved=18000, branches=(5312, 6088)
+assigned lotka 21001: action=delete, supported=True
+audit lotka 21001: contrast=0.019185861699738446, work=3776, reserved=18000, branches=(1624, 2152)
+assigned lotka 21002: action=crossover, supported=True
+audit lotka 21002: contrast=0.004075501440936574, work=8824, reserved=18000, branches=(3116, 5708)
+assigned lotka 21003: action=point, supported=True
+audit lotka 21003: contrast=-0.1420693187473772, work=6592, reserved=18000, branches=(2896, 3696)
+assigned lotka 21004: action=delete, supported=True
+audit lotka 21004: contrast=0.007461830751766263, work=4584, reserved=18000, branches=(2296, 2288)
+assigned lotka 21005: action=crossover, supported=True
+audit lotka 21005: contrast=0.029227754312178056, work=5960, reserved=18000, branches=(2968, 2992)
+assigned lotka 21006: action=point, supported=True
+audit lotka 21006: contrast=0.0, work=8872, reserved=18000, branches=(4720, 4152)
+assigned lotka 21007: action=delete, supported=True
+audit lotka 21007: contrast=-0.010605434993720686, work=9816, reserved=18000, branches=(4520, 5296)
+assigned lotka 21008: action=crossover, supported=True
+audit lotka 21008: contrast=0.0, work=9224, reserved=18000, branches=(4712, 4512)
+assigned lotka 21009: action=point, supported=True
+audit lotka 21009: contrast=-0.012223386015254065, work=8672, reserved=18000, branches=(4016, 4656)
+assigned lotka 21010: action=delete, supported=True
+audit lotka 21010: contrast=0.0, work=8488, reserved=18000, branches=(4144, 4344)
+assigned lotka 21011: action=crossover, supported=True
+audit lotka 21011: contrast=0.18220360151682485, work=6840, reserved=18000, branches=(3904, 2936)
+assigned sphere 21000: action=point, supported=True
+audit sphere 21000: contrast=0.0, work=2844, reserved=18000, branches=(1248, 1596)
+assigned sphere 21001: action=delete, supported=True
+audit sphere 21001: contrast=0.0, work=1651, reserved=18000, branches=(964, 687)
+assigned sphere 21002: action=crossover, supported=True
+audit sphere 21002: contrast=-0.18399930931821892, work=4077, reserved=18000, branches=(1879, 2198)
+assigned sphere 21003: action=point, supported=True
+audit sphere 21003: contrast=0.0, work=4403, reserved=18000, branches=(2195, 2208)
+assigned sphere 21004: action=delete, supported=True
+audit sphere 21004: contrast=0.0, work=2456, reserved=18000, branches=(1164, 1292)
+assigned sphere 21005: action=crossover, supported=True
+audit sphere 21005: contrast=0.24457584316939768, work=3783, reserved=18000, branches=(1885, 1898)
+assigned sphere 21006: action=point, supported=True
+audit sphere 21006: contrast=0.0, work=2072, reserved=18000, branches=(1036, 1036)
+assigned sphere 21007: action=delete, supported=True
+audit sphere 21007: contrast=-0.02624087329336755, work=3032, reserved=18000, branches=(1476, 1556)
+assigned sphere 21008: action=crossover, supported=True
+audit sphere 21008: contrast=0.0, work=2999, reserved=18000, branches=(1149, 1850)
+assigned sphere 21009: action=point, supported=True
+audit sphere 21009: contrast=-0.26597816026422055, work=4676, reserved=18000, branches=(2099, 2577)
+assigned sphere 21010: action=delete, supported=True
+audit sphere 21010: contrast=0.0, work=3679, reserved=18000, branches=(1829, 1850)
+assigned sphere 21011: action=crossover, supported=True
+audit sphere 21011: contrast=0.0, work=4114, reserved=18000, branches=(2117, 1997)
+assigned rosenbrock 21000: action=point, supported=True
+audit rosenbrock 21000: contrast=0.0, work=2858, reserved=18000, branches=(1249, 1609)
+assigned rosenbrock 21001: action=delete, supported=True
+audit rosenbrock 21001: contrast=0.0, work=1203, reserved=18000, branches=(701, 502)
+assigned rosenbrock 21002: action=crossover, supported=True
+audit rosenbrock 21002: contrast=0.0, work=3447, reserved=18000, branches=(1543, 1904)
+assigned rosenbrock 21003: action=point, supported=True
+audit rosenbrock 21003: contrast=0.0, work=4010, reserved=18000, branches=(2033, 1977)
+assigned rosenbrock 21004: action=delete, supported=True
+audit rosenbrock 21004: contrast=0.0, work=2757, reserved=18000, branches=(1585, 1172)
+assigned rosenbrock 21005: action=crossover, supported=True
+audit rosenbrock 21005: contrast=0.0, work=3696, reserved=18000, branches=(1941, 1755)
+assigned rosenbrock 21006: action=point, supported=True
+audit rosenbrock 21006: contrast=0.0, work=1502, reserved=18000, branches=(751, 751)
+assigned rosenbrock 21007: action=delete, supported=True
+audit rosenbrock 21007: contrast=-0.04169520081304727, work=3024, reserved=18000, branches=(1476, 1548)
+assigned rosenbrock 21008: action=crossover, supported=True
+audit rosenbrock 21008: contrast=0.0, work=1980, reserved=18000, branches=(667, 1313)
+assigned rosenbrock 21009: action=point, supported=True
+audit rosenbrock 21009: contrast=-0.04261247554704051, work=4737, reserved=18000, branches=(2446, 2291)
+assigned rosenbrock 21010: action=delete, supported=True
+audit rosenbrock 21010: contrast=0.0, work=2274, reserved=18000, branches=(992, 1282)
+assigned rosenbrock 21011: action=crossover, supported=True
+audit rosenbrock 21011: contrast=0.0, work=3944, reserved=18000, branches=(1972, 1972)
+training completed: Full SELC; charged=1089675; actual=451203
+training charged work: {"Random Symbolic Search": 315583, "Fixed-Policy GP": 306629, "Full SELC": 1089675}
+training actual counters: {"Random Symbolic Search": {"N_attempt": 934, "N_f": 46003, "N_ODE": 19242, "N_AST": 249404}, "Fixed-Policy GP": {"N_attempt": 1052, "N_f": 43301, "N_ODE": 24876, "N_AST": 237400}, "Full SELC": {"N_attempt": 1536, "N_f": 56505, "N_ODE": 36862, "N_AST": 356300}}
+paired audits=48, branch actual work=225528, reserved=864000
+audit contrasts: [0.0, 0.0, -0.12617574019642275, 0.0, 0.0, 0.0, -0.06605385340079084, 0.026118663460796276, 0.0, 0.0, 0.0355914147969119, 0.0, 0.07726907172284347, 0.019185861699738446, 0.004075501440936574, -0.1420693187473772, 0.007461830751766263, 0.029227754312178056, 0.0, -0.010605434993720686, 0.0, -0.012223386015254065, 0.0, 0.18220360151682485, 0.0, 0.0, -0.18399930931821892, 0.0, 0.0, 0.24457584316939768, 0.0, -0.02624087329336755, 0.0, -0.26597816026422055, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -0.04169520081304727, 0.0, -0.04261247554704051, 0.0, 0.0]
+nonzero contrasts (abs > 1e-12)=19/48; positive=9; negative=10
+branch actual attempts: 768
+causal interval alpha=0.00125, min_gain=0.02, equivalence_tolerance=0.05
+context=(('replace', 'point', 'delete', 'crossover', 'restart'), 0, 0); diagnostics={'eligible': 0, 'robust_gain': 0.0}
+  replace logistic n=0 mean=None LCB=-1.0 UCB=1.0
+  replace lotka n=0 mean=None LCB=-1.0 UCB=1.0
+  replace sphere n=0 mean=None LCB=-1.0 UCB=1.0
+  replace rosenbrock n=0 mean=None LCB=-1.0 UCB=1.0
+  replace worst_LCB=-1.0 span=2.0 eligible=False
+  point logistic n=4 mean=-0.01651346335019771 LCB=-1.0 UCB=1.0
+  point lotka n=4 mean=-0.019255908259946945 LCB=-1.0 UCB=1.0
+  point sphere n=4 mean=-0.06649454006605514 LCB=-1.0 UCB=1.0
+  point rosenbrock n=4 mean=-0.010653118886760127 LCB=-1.0 UCB=1.0
+  point worst_LCB=-1.0 span=2.0 eligible=False
+  delete logistic n=4 mean=0.015427519564427044 LCB=-1.0 UCB=1.0
+  delete lotka n=4 mean=0.004010564364446006 LCB=-1.0 UCB=1.0
+  delete sphere n=4 mean=-0.006560218323341888 LCB=-1.0 UCB=1.0
+  delete rosenbrock n=4 mean=-0.010423800203261818 LCB=-1.0 UCB=1.0
+  delete worst_LCB=-1.0 span=2.0 eligible=False
+  crossover logistic n=4 mean=-0.03154393504910569 LCB=-1.0 UCB=1.0
+  crossover lotka n=4 mean=0.05387671431748487 LCB=-1.0 UCB=1.0
+  crossover sphere n=4 mean=0.015144133462794689 LCB=-1.0 UCB=1.0
+  crossover rosenbrock n=4 mean=0.0 LCB=-1.0 UCB=1.0
+  crossover worst_LCB=-1.0 span=2.0 eligible=False
+  restart logistic n=0 mean=None LCB=0.0 UCB=0.0
+  restart lotka n=0 mean=None LCB=0.0 UCB=0.0
+  restart sphere n=0 mean=None LCB=0.0 UCB=0.0
+  restart rosenbrock n=0 mean=None LCB=0.0 UCB=0.0
+observed LCB range=-1.0, -1.0; largest cell n=4
+best-case radius=1.9206455826398414; best-case LCB=-0.9206455826398414; necessary n per cell for span <= tolerance even at mean=1: 5903
+proposed probabilities: {}
+context strata=1, causal-invariance proposals=0
+validation gate: NOT RUN (no eligible causal-invariant proposal; all methods skip validation); independent policy LCBs=N/A
+validation charged work: {"Random Symbolic Search": 0, "Fixed-Policy GP": 0, "Full SELC": 0}
+policy committed=False; transferred contexts=0
+action order: ('replace', 'point', 'delete', 'crossover', 'restart')
+fallback probabilities: [0.2, 0.2, 0.2, 0.2, 0.2]
+committed probabilities: {}
+effective legal probabilities: (('replace', 'point', 'delete', 'crossover', 'restart'), 0, 0) {'replace': 0.2, 'point': 0.2, 'delete': 0.2, 'crossover': 0.2, 'restart': 0.2}
+deployment: frozen policy, no cross-task updates or final-test feedback
+deployment completed: Random Symbolic Search; elapsed=13.176
+deployment completed: Fixed-Policy GP; elapsed=15.432
+deployment completed: Full SELC; elapsed=17.767
+Random Symbolic Search: {"successes": 10, "tasks": 16, "success_rate": 0.625, "mean_capped_work": 43371.5, "mean_capped_attempts": 49.688, "negative_transfer_rate_vs_fixed_gp": 0.125, "total_actual_work": 179130, "counters": {"N_attempt": 547, "N_f": 30635, "N_ODE": 8628, "N_AST": 139320}}
+Fixed-Policy GP: {"successes": 7, "tasks": 16, "success_rate": 0.4375, "mean_capped_work": 57906.75, "mean_capped_attempts": 61.438, "negative_transfer_rate_vs_fixed_gp": 0, "total_actual_work": 220308, "counters": {"N_attempt": 707, "N_f": 28747, "N_ODE": 15106, "N_AST": 175748}}
+Full SELC: {"successes": 7, "tasks": 16, "success_rate": 0.4375, "mean_capped_work": 57906.75, "mean_capped_attempts": 61.438, "negative_transfer_rate_vs_fixed_gp": 0, "total_actual_work": 220308, "counters": {"N_attempt": 707, "N_f": 28747, "N_ODE": 15106, "N_AST": 175748}}
+per-family successes (Random / GP / SELC):
+  logistic: 4/4 / 4/4 / 4/4
+  lotka: 3/4 / 0/4 / 0/4
+  sphere: 3/4 / 3/4 / 3/4
+  rosenbrock: 0/4 / 0/4 / 0/4
+per-family mean selected error (failed and successful, inf means no valid candidate):
+  logistic: 0.0002775878985560029 / 0.00023841515092728707 / 0.00023841515092728707
+  lotka: 0.0005543047406504853 / 0.0008827526060257917 / 0.0008827526060257917
+  sphere: 0.03516055785206547 / 0.07652682017898527 / 0.07652682017898527
+  rosenbrock: 0.4199269982857172 / 0.4658207040541389 / 0.4658207040541389
+paired test records (family, task_seed, method, success, capped_work, capped_attempts):
+  ('logistic', 23000): Random Symbolic Search=1,1226,6 | Fixed-Policy GP=1,3838,18 | Full SELC=1,3838,18
+  ('logistic', 23001): Random Symbolic Search=1,867,3 | Fixed-Policy GP=1,1899,11 | Full SELC=1,1899,11
+  ('logistic', 23002): Random Symbolic Search=1,1548,2 | Fixed-Policy GP=1,1548,2 | Full SELC=1,1548,2
+  ('logistic', 23003): Random Symbolic Search=1,1608,2 | Fixed-Policy GP=1,1608,2 | Full SELC=1,1608,2
+  ('lotka', 23000): Random Symbolic Search=0,100000,96 | Fixed-Policy GP=0,100000,96 | Full SELC=0,100000,96
+  ('lotka', 23001): Random Symbolic Search=1,21400,42 | Fixed-Policy GP=0,100000,96 | Full SELC=0,100000,96
+  ('lotka', 23002): Random Symbolic Search=1,17528,26 | Fixed-Policy GP=0,100000,96 | Full SELC=0,100000,96
+  ('lotka', 23003): Random Symbolic Search=1,24165,35 | Fixed-Policy GP=0,100000,96 | Full SELC=0,100000,96
+  ('sphere', 23000): Random Symbolic Search=1,2451,12 | Fixed-Policy GP=1,3021,12 | Full SELC=1,3021,12
+  ('sphere', 23001): Random Symbolic Search=1,20818,83 | Fixed-Policy GP=1,12729,66 | Full SELC=1,12729,66
+  ('sphere', 23002): Random Symbolic Search=0,100000,96 | Fixed-Policy GP=0,100000,96 | Full SELC=0,100000,96
+  ('sphere', 23003): Random Symbolic Search=1,2333,8 | Fixed-Policy GP=1,1865,8 | Full SELC=1,1865,8
+  ('rosenbrock', 23000): Random Symbolic Search=0,100000,96 | Fixed-Policy GP=0,100000,96 | Full SELC=0,100000,96
+  ('rosenbrock', 23001): Random Symbolic Search=0,100000,96 | Fixed-Policy GP=0,100000,96 | Full SELC=0,100000,96
+  ('rosenbrock', 23002): Random Symbolic Search=0,100000,96 | Fixed-Policy GP=0,100000,96 | Full SELC=0,100000,96
+  ('rosenbrock', 23003): Random Symbolic Search=0,100000,96 | Fixed-Policy GP=0,100000,96 | Full SELC=0,100000,96
+total charged work (train + validation + actual test): {"Random Symbolic Search": 494713, "Fixed-Policy GP": 526937, "Full SELC": 1309983}
+method | success | capped mean work | NTR vs GP | train+validation charged | test actual
+Random Symbolic Search | 10/16 (62.50%) | 43371.500 | 12.50% | 315583 | 179130
+Fixed-Policy GP | 7/16 (43.75%) | 57906.750 | 0.00% | 306629 | 220308
+Full SELC | 7/16 (43.75%) | 57906.750 | 0.00% | 1089675 | 220308
+meta overhead charged vs GP: 783046
+meta overhead actual vs GP: 144574
+capped work saving per deployment task: 0.0
+strict break-even tasks (charged overhead): NONE (no positive savings)
+elapsed_seconds=17.768
+Interpretation: zero observed negative transfer under fallback is not proof of safe transfer or self-evolution.

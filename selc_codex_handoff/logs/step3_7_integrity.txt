@@ -1,0 +1,10 @@
+Original files: 37 Changed: ['selc/discoverer.py', 'selc/meta_evolver.py']
+selc/foundation.py BYTE-IDENTICAL
+selc/causal.py BYTE-IDENTICAL
+selc/testbeds.py BYTE-IDENTICAL
+tests/test_foundation.py BYTE-IDENTICAL
+tests/test_step3_2.py BYTE-IDENTICAL
+tests/test_step3_4.py BYTE-IDENTICAL
+tests/test_step3_5.py BYTE-IDENTICAL
+tests/test_step3_6.py BYTE-IDENTICAL
+Legacy meta_evolver.py preserved verbatim as prefix.

@@ -1,0 +1,40 @@
+SELC Step 3.2 | deterministic equal-cap pilot | NOT a confirmatory benchmark
+families=('logistic', 'lotka', 'sphere', 'rosenbrock') train=8 validation=8 sealed_test=12
+per-task caps: work=30000, candidate attempts=24; paired branch work=3500
+work=N_attempt+N_f+N_ODE+N_AST; unsuccessful runs charged full caps in primary costs
+ODE success: held-out trajectory MSE <= 0.001; OPT success: held-out normalized target shortfall <= 0.08
+OPT target=min(-0.15, best initial probe normalized value); no hidden optimum supplied
+Training allocations are equal caps; fixed baselines cannot adapt by definition.
+training charged work: {"Random Symbolic Search": 29307, "Fixed-Policy GP": 31589, "Full SELC": 86585}
+training actual counters: {"Random Symbolic Search": {"N_attempt": 170, "N_f": 4821, "N_ODE": 3732, "N_AST": 20584}, "Fixed-Policy GP": {"N_attempt": 157, "N_f": 5052, "N_ODE": 4168, "N_AST": 22212}, "Full SELC": {"N_attempt": 192, "N_f": 6640, "N_ODE": 4592, "N_AST": 25824}}
+paired audits=8, branch actual work=6663, reserved=56000
+audit contrasts: [0.0017179, 0.0, 0.03624579, 0.01420591, 0.0, 0.0, 0.0, 0.0]
+context strata=6, causal-invariance proposals=0
+validation gate: ABSTAIN (no eligible causal-invariant proposal; all methods skip validation)
+validation charged work: {"Random Symbolic Search": 0, "Fixed-Policy GP": 0, "Full SELC": 0}
+policy committed=False; transferred contexts=0
+deployment: frozen policy, no cross-task updates or final-test feedback
+Random Symbolic Search: {"successes": 2, "tasks": 12, "success_rate": 0.166667, "mean_capped_work": 25321.417, "mean_capped_attempts": 22.083, "negative_transfer_rate_vs_fixed_gp": 0.083333, "total_actual_work": 38131, "counters": {"N_attempt": 265, "N_f": 8606, "N_ODE": 5404, "N_AST": 23856}}
+Fixed-Policy GP: {"successes": 3, "tasks": 12, "success_rate": 0.25, "mean_capped_work": 23088.667, "mean_capped_attempts": 21.167, "negative_transfer_rate_vs_fixed_gp": 0, "total_actual_work": 41714, "counters": {"N_attempt": 254, "N_f": 9366, "N_ODE": 5852, "N_AST": 26242}}
+Full SELC: {"successes": 3, "tasks": 12, "success_rate": 0.25, "mean_capped_work": 23088.667, "mean_capped_attempts": 21.167, "negative_transfer_rate_vs_fixed_gp": 0, "total_actual_work": 41714, "counters": {"N_attempt": 254, "N_f": 9366, "N_ODE": 5852, "N_AST": 26242}}
+per-family successes (Random / GP / SELC):
+  logistic: 2/3 / 3/3 / 3/3
+  lotka: 0/3 / 0/3 / 0/3
+  sphere: 0/3 / 0/3 / 0/3
+  rosenbrock: 0/3 / 0/3 / 0/3
+paired test records (family, task_seed, method, success, capped_work, capped_attempts):
+  ('logistic', 3000): Random Symbolic Search=1,1961,9 | Fixed-Policy GP=1,3741,17 | Full SELC=1,3741,17
+  ('logistic', 3001): Random Symbolic Search=0,30000,24 | Fixed-Policy GP=1,1173,7 | Full SELC=1,1173,7
+  ('logistic', 3002): Random Symbolic Search=1,1896,16 | Fixed-Policy GP=1,2150,14 | Full SELC=1,2150,14
+  ('lotka', 3000): Random Symbolic Search=0,30000,24 | Fixed-Policy GP=0,30000,24 | Full SELC=0,30000,24
+  ('lotka', 3001): Random Symbolic Search=0,30000,24 | Fixed-Policy GP=0,30000,24 | Full SELC=0,30000,24
+  ('lotka', 3002): Random Symbolic Search=0,30000,24 | Fixed-Policy GP=0,30000,24 | Full SELC=0,30000,24
+  ('sphere', 3000): Random Symbolic Search=0,30000,24 | Fixed-Policy GP=0,30000,24 | Full SELC=0,30000,24
+  ('sphere', 3001): Random Symbolic Search=0,30000,24 | Fixed-Policy GP=0,30000,24 | Full SELC=0,30000,24
+  ('sphere', 3002): Random Symbolic Search=0,30000,24 | Fixed-Policy GP=0,30000,24 | Full SELC=0,30000,24
+  ('rosenbrock', 3000): Random Symbolic Search=0,30000,24 | Fixed-Policy GP=0,30000,24 | Full SELC=0,30000,24
+  ('rosenbrock', 3001): Random Symbolic Search=0,30000,24 | Fixed-Policy GP=0,30000,24 | Full SELC=0,30000,24
+  ('rosenbrock', 3002): Random Symbolic Search=0,30000,24 | Fixed-Policy GP=0,30000,24 | Full SELC=0,30000,24
+total charged work (train + validation + actual test): {"Random Symbolic Search": 67438, "Fixed-Policy GP": 73303, "Full SELC": 128299}
+elapsed_seconds=3.135
+Interpretation: zero observed negative transfer under fallback is not proof of safe transfer or self-evolution.

@@ -1,0 +1,10 @@
+Original archive SHA-256: 9cb237a69b34fa19231428325b207bf4a3c2b92c17d0d0e3e7bc2eb715de8d9a
+Original files verified byte-identical: 60/60
+Python: 3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]
+Platform: Linux-6.18.64-x86_64-with-glibc2.41
+NumPy: 2.3.5
+SciPy: 1.17.0
+pytest: 9.0.2
+Regression command: OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 pytest -q
+Exit code: 0
+189 passed in 5.91s

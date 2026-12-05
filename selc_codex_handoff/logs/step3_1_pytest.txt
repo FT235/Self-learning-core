@@ -1,0 +1,61 @@
+Spreadsheet runtime warmup failed during python startup
+Traceback (most recent call last):
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/patches/warm_spreadsheet_runtime_on_startup.py", line 26, in warm_spreadsheet_runtime_on_startup
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 785, in warm_spreadsheet_runtime
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 718, in _warm_feature_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 509, in _warm_drawing_and_image_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/generated/interface/models.py", line 32861, in bring_to_front
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/remote.py", line 764, in __call__
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/client.py", line 175, in call
+artifact_tool.rpc.client.RemoteError: Element ordering requires an owning element collection.
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-9.0.2, pluggy-1.6.0 -- /opt/pyvenv/bin/python3
+metadata: {'Python': '3.13.5', 'Platform': 'Linux-6.18.64-x86_64-with-glibc2.41', 'Packages': {'pytest': '9.0.2', 'pluggy': '1.6.0'}, 'Plugins': {'anyio': '4.13.0', 'ddtrace': '4.4.0', 'Faker': '40.1.2', 'asyncio': '1.3.0', 'cov': '7.0.0', 'json-report': '1.5.0', 'metadata': '3.1.1'}, 'PLATFORM': 'linux/amd64', 'CI': 'true'}
+rootdir: /mnt/data/selc_step3_1
+plugins: anyio-4.13.0, ddtrace-4.4.0, Faker-40.1.2, asyncio-1.3.0, cov-7.0.0, json-report-1.5.0, metadata-3.1.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 41 items
+
+tests/test_foundation.py::test_scale_invariance[1e-12] PASSED            [  2%]
+tests/test_foundation.py::test_scale_invariance[0.0001] PASSED           [  4%]
+tests/test_foundation.py::test_scale_invariance[1.0] PASSED              [  7%]
+tests/test_foundation.py::test_scale_invariance[10000.0] PASSED          [  9%]
+tests/test_foundation.py::test_scale_invariance[1000000000000.0] PASSED  [ 12%]
+tests/test_foundation.py::test_affine_invariance PASSED                  [ 14%]
+tests/test_foundation.py::test_zero_spread_abstains PASSED               [ 17%]
+tests/test_foundation.py::test_nonrepresentable_normalization PASSED     [ 19%]
+tests/test_foundation.py::test_exact_equivalence_10000_points PASSED     [ 21%]
+tests/test_foundation.py::test_domain_guard_before_simplification PASSED [ 24%]
+tests/test_foundation.py::test_interval_rational_sign PASSED             [ 26%]
+tests/test_foundation.py::test_no_hidden_clipping PASSED                 [ 29%]
+tests/test_foundation.py::test_invalid_grammar_and_complexity PASSED     [ 31%]
+tests/test_foundation.py::test_budget_atomic PASSED                      [ 34%]
+tests/test_foundation.py::test_break_even_strict PASSED                  [ 36%]
+tests/test_foundation.py::test_dag_cycle_rejected PASSED                 [ 39%]
+tests/test_foundation.py::test_confounded_operator_trap_exact PASSED     [ 41%]
+tests/test_foundation.py::test_backdoor_adjustment PASSED                [ 43%]
+tests/test_foundation.py::test_do_mediator_total_and_direct PASSED       [ 46%]
+tests/test_foundation.py::test_do_non_descendant_consistency PASSED      [ 48%]
+tests/test_foundation.py::test_paired_clone_and_budget PASSED            [ 51%]
+tests/test_foundation.py::test_identical_treatment_and_execution_order PASSED [ 53%]
+tests/test_foundation.py::test_branch_budget_enforced PASSED             [ 56%]
+tests/test_foundation.py::test_delayed_benefit PASSED                    [ 58%]
+tests/test_foundation.py::test_ipw_exact_confounded_population PASSED    [ 60%]
+tests/test_foundation.py::test_positivity_and_invalid_outcomes PASSED    [ 63%]
+tests/test_foundation.py::test_conservative_confidence_gate PASSED       [ 65%]
+tests/test_foundation.py::test_icp_textbook_example PASSED               [ 68%]
+tests/test_foundation.py::test_icp_insufficient_data_is_not_evidence PASSED [ 70%]
+tests/test_foundation.py::test_invariance_and_negative_transfer PASSED   [ 73%]
+tests/test_foundation.py::test_robust_policy_signed_probability_shifts PASSED [ 75%]
+tests/test_foundation.py::test_fallback_gate[flags0] PASSED              [ 78%]
+tests/test_foundation.py::test_fallback_gate[flags1] PASSED              [ 80%]
+tests/test_foundation.py::test_fallback_gate[flags2] PASSED              [ 82%]
+tests/test_foundation.py::test_fallback_gate[flags3] PASSED              [ 85%]
+tests/test_foundation.py::test_policy_proposal_floor_and_abstention PASSED [ 87%]
+tests/test_foundation.py::test_causal_credit_scale_invariance PASSED     [ 90%]
+tests/test_foundation.py::test_certified_rewrite_preserves_domain PASSED [ 92%]
+tests/test_foundation.py::test_underflow_not_silent PASSED               [ 95%]
+tests/test_foundation.py::test_collider_selection_trap PASSED            [ 97%]
+tests/test_foundation.py::test_policy_level_strict_gate PASSED           [100%]
+
+============================== 41 passed in 1.04s ==============================

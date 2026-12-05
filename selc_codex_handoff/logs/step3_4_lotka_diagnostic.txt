@@ -1,0 +1,7 @@
+Matched post-benchmark diagnostic; same four tasks, no tuning or feedback.
+old: {'seed': 23000, 'success': False, 'selection_error': 0.00254347130124206, 'heldout_error': inf, 'actual_work': 18368} new: {'seed': 23000, 'success': False, 'selection_error': 0.0008022786477326311, 'heldout_error': 0.015088087615598988, 'actual_work': 29440}
+old: {'seed': 23001, 'success': False, 'selection_error': 0.005794766459720655, 'heldout_error': inf, 'actual_work': 29692} new: {'seed': 23001, 'success': False, 'selection_error': 0.0010692284808664523, 'heldout_error': inf, 'actual_work': 33684}
+old: {'seed': 23002, 'success': False, 'selection_error': 0.005808798387927675, 'heldout_error': inf, 'actual_work': 17410} new: {'seed': 23002, 'success': False, 'selection_error': 0.00072099465772153, 'heldout_error': 0.0016094969773318968, 'actual_work': 46990}
+old: {'seed': 23003, 'success': False, 'selection_error': 0.007497942832530045, 'heldout_error': inf, 'actual_work': 15662} new: {'seed': 23003, 'success': False, 'selection_error': 0.0009385086377825533, 'heldout_error': 0.006182169136024428, 'actual_work': 27930}
+mean selected trajectory MSE: 0.005411244745355108 0.0008827526060257917 relative reduction: 0.8368669968617615
+heldout success: 0 0

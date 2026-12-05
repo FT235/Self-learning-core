@@ -1,0 +1,185 @@
+SELC Step 3.5 | equal-cap diagnostic | NOT confirmatory
+families=('logistic', 'lotka', 'sphere', 'rosenbrock'); train=96 validation=12 test=16
+planned n=16/cell; causal families=('logistic', 'lotka', 'sphere'); targeted actions=('delete', 'crossover'); reference=restart
+train caps: work=80000 attempts=28; deployment caps: work=100000 attempts=96; branch caps: work=9000 attempts=8
+work=N_attempt+N_f+N_ODE+N_AST; unsuccessful runs receive full caps in primary cost metrics
+ODE: two separated ICs in each fit and select split, max per-trajectory search MSE, original pooled held-out MSE, 2x model code penalty
+ODE held-out threshold=.001; OPT normalized shortfall threshold=.08; same evaluators and fitting for all methods
+Training allocations equal caps, not equivalent tuning opportunities; fixed baselines do not adapt.
+Empirical Bernstein: iid paired task contrasts [-1,1], two-sided alpha/2 per tail, no post-hoc bound choice. Original independent policy gate unchanged.
+Rosenbrock outside transfer domain: always baseline fallback.
+manifests: {"train": [["logistic", 129669104, 2613707250], ["logistic", 2983439372, 397476308], ["logistic", 881508920, 3967504818], ["logistic", 571214861, 3976071225], ["logistic", 4091168202, 332121568], ["logistic", 2899419975, 2214338788], ["logistic", 584499949, 1929733024], ["logistic", 1264736366, 1972605056], ["logistic", 1562137709, 2852860649], ["logistic", 1264963853, 1568719283], ["logistic", 83851102, 1417200458], ["logistic", 3897518762, 664073996], ["logistic", 2583469824, 203787698], ["logistic", 3550777430, 3178415200], ["logistic", 165891659, 806498049], ["logistic", 1603101309, 1717318704], ["logistic", 3861740821, 21505445], ["logistic", 770255121, 1605384936], ["logistic", 1461075962, 1816394299], ["logistic", 2424366956, 2448157970], ["logistic", 2856368983, 193930354], ["logistic", 1547830037, 4137757655], ["logistic", 3437852538, 2667910863], ["logistic", 1406512357, 2404870081], ["logistic", 2609157378, 1748984279], ["logistic", 1977793173, 1657048390], ["logistic", 1804478120, 3965068456], ["logistic", 2004977500, 3745587486], ["logistic", 2825200048, 2943764251], ["logistic", 2847398213, 2811709348], ["logistic", 2918653155, 3950371451], ["logistic", 1612002254, 3329405107], ["lotka", 2534190161, 3494975631], ["lotka", 2277568435, 3674492487], ["lotka", 3807677895, 3059007776], ["lotka", 585662432, 4215920966], ["lotka", 3248109056, 1731267103], ["lotka", 1519804287, 1459369816], ["lotka", 2194297862, 4077604813], ["lotka", 1159831462, 439786749], ["lotka", 2454125364, 2998691882], ["lotka", 2066579940, 2980889602], ["lotka", 2585373055, 3236279309], ["lotka", 2474711579, 3680390959], ["lotka", 1499337546, 585786550], ["lotka", 1124280241, 3235557559], ["lotka", 198351990, 1033925929], ["lotka", 133966587, 465300598], ["lotka", 500047782, 161861015], ["lotka", 659797959, 2679895891], ["lotka", 770126846, 1470119399], ["lotka", 1555638076, 2762964092], ["lotka", 2702563765, 2345537900], ["lotka", 3009422778, 725372196], ["lotka", 3142502774, 2840309673], ["lotka", 1844097632, 4227106411], ["lotka", 4106339453, 231692867], ["lotka", 3816746613, 262984459], ["lotka", 3036112858, 469080160], ["lotka", 3080698880, 2579090407], ["lotka", 1288379677, 2050904984], ["lotka", 2757115684, 308859605], ["lotka", 3303829657, 2639837907], ["lotka", 3915912304, 224472384], ["sphere", 1733976841, 3116589250], ["sphere", 119854858, 2879694441], ["sphere", 1361705893, 3960968614], ["sphere", 3596639338, 1155526409], ["sphere", 3661067948, 354132], ["sphere", 3975439377, 325178306], ["sphere", 2079337101, 1749396008], ["sphere", 1939330496, 1652389844], ["sphere", 2635310071, 3274463542], ["sphere", 2986952997, 2042301590], ["sphere", 2020485102, 3083160862], ["sphere", 293969251, 567217406], ["sphere", 3978187340, 2625746455], ["sphere", 1898977658, 2804918369], ["sphere", 3842049848, 702593855], ["sphere", 2203390509, 3793148215], ["sphere", 1494245461, 2667158229], ["sphere", 3013796976, 2141635141], ["sphere", 4088544477, 3702407658], ["sphere", 3753656706, 281976558], ["sphere", 2550078787, 368412039], ["sphere", 1511349691, 659195765], ["sphere", 3310149721, 3533445950], ["sphere", 1871884463, 2618330066], ["sphere", 1698999033, 2390004758], ["sphere", 3407911848, 2432107330], ["sphere", 3143001545, 1466245634], ["sphere", 4122491183, 3745143734], ["sphere", 1168717553, 1537871825], ["sphere", 1656354649, 4021108233], ["sphere", 1480133279, 1365797962], ["sphere", 4119186506, 3907803199]], "validation": [["logistic", 1021925793, 1285161376], ["logistic", 2919128278, 2554696437], ["logistic", 353627430, 1790759920], ["logistic", 1139997190, 887113690], ["lotka", 1875492564, 218620763], ["lotka", 1830390751, 2515147929], ["lotka", 2225477808, 1098001115], ["lotka", 1627199964, 1479011725], ["sphere", 3204909292, 1932931711], ["sphere", 1584121093, 364240971], ["sphere", 2980522018, 4120599727], ["sphere", 1026846462, 2377739618]], "test": [["logistic", 1258876538, 2498835503], ["logistic", 2048843833, 3355393599], ["logistic", 247923208, 2052635480], ["logistic", 20196445, 2446119505], ["lotka", 630325066, 3147407032], ["lotka", 505226713, 2110368055], ["lotka", 3191614144, 1023807900], ["lotka", 3630363250, 1729731240], ["sphere", 2674926329, 3373170071], ["sphere", 2491471724, 445129494], ["sphere", 3909154618, 1626034956], ["sphere", 2220622227, 3715218397], ["rosenbrock", 1792014898, 889206854], ["rosenbrock", 2800094139, 474503376], ["rosenbrock", 4059128468, 3426727079], ["rosenbrock", 2192406167, 505826190]]}
+training Random Symbolic Search: charged=657043, actual=657043, elapsed=3.802
+training Fixed-Policy GP: charged=682083, actual=682083, elapsed=8.204
+audit logistic 129669104 delete: contrast=-0.25685534498642015 actual=5048 reserved=18000 counts={'N_attempt': 16, 'N_f': 0, 'N_ODE': 672, 'N_AST': 4360}
+audit logistic 2983439372 delete: contrast=0.0 actual=5920 reserved=18000 counts={'N_attempt': 16, 'N_f': 0, 'N_ODE': 768, 'N_AST': 5136}
+audit logistic 881508920 delete: contrast=0.0 actual=5842 reserved=18000 counts={'N_attempt': 16, 'N_f': 0, 'N_ODE': 670, 'N_AST': 5156}
+audit logistic 571214861 delete: contrast=-0.022448953032240704 actual=4280 reserved=18000 counts={'N_attempt': 16, 'N_f': 0, 'N_ODE': 768, 'N_AST': 3496}
+audit logistic 4091168202 delete: contrast=0.0 actual=2576 reserved=18000 counts={'N_attempt': 16, 'N_f': 0, 'N_ODE': 800, 'N_AST': 1760}
+audit logistic 2899419975 delete: contrast=0.0 actual=7112 reserved=18000 counts={'N_attempt': 16, 'N_f': 0, 'N_ODE': 724, 'N_AST': 6372}
+audit logistic 584499949 delete: contrast=0.05112432346014434 actual=4928 reserved=18000 counts={'N_attempt': 16, 'N_f': 0, 'N_ODE': 576, 'N_AST': 4336}
+audit logistic 1264736366 delete: unsupported; no replacement
+audit logistic 1562137709 delete: contrast=0.043418887067029566 actual=3872 reserved=18000 counts={'N_attempt': 16, 'N_f': 0, 'N_ODE': 544, 'N_AST': 3312}
+audit logistic 1264963853 delete: contrast=-0.1645163813887871 actual=3240 reserved=18000 counts={'N_attempt': 16, 'N_f': 0, 'N_ODE': 632, 'N_AST': 2592}
+audit logistic 83851102 delete: contrast=0.021158503744768464 actual=6720 reserved=18000 counts={'N_attempt': 16, 'N_f': 0, 'N_ODE': 832, 'N_AST': 5872}
+audit logistic 3897518762 delete: contrast=0.0 actual=3112 reserved=18000 counts={'N_attempt': 16, 'N_f': 0, 'N_ODE': 736, 'N_AST': 2360}
+audit logistic 2583469824 delete: contrast=-0.052081147457370636 actual=5656 reserved=18000 counts={'N_attempt': 16, 'N_f': 0, 'N_ODE': 768, 'N_AST': 4872}
+audit logistic 3550777430 delete: contrast=0.1175721493430748 actual=4840 reserved=18000 counts={'N_attempt': 16, 'N_f': 0, 'N_ODE': 832, 'N_AST': 3992}
+audit logistic 165891659 delete: contrast=0.08827279423417511 actual=3672 reserved=18000 counts={'N_attempt': 16, 'N_f': 0, 'N_ODE': 832, 'N_AST': 2824}
+audit logistic 1603101309 delete: unsupported; no replacement
+audit logistic 3861740821 crossover: contrast=0.0 actual=4304 reserved=18000 counts={'N_attempt': 16, 'N_f': 0, 'N_ODE': 576, 'N_AST': 3712}
+audit logistic 770255121 crossover: contrast=0.0 actual=1864 reserved=18000 counts={'N_attempt': 16, 'N_f': 0, 'N_ODE': 416, 'N_AST': 1432}
+audit logistic 1461075962 crossover: contrast=0.0 actual=7410 reserved=18000 counts={'N_attempt': 16, 'N_f': 0, 'N_ODE': 766, 'N_AST': 6628}
+audit logistic 2424366956 crossover: contrast=0.0 actual=3344 reserved=18000 counts={'N_attempt': 16, 'N_f': 0, 'N_ODE': 768, 'N_AST': 2560}
+audit logistic 2856368983 crossover: contrast=-0.13989067397111438 actual=5672 reserved=18000 counts={'N_attempt': 16, 'N_f': 0, 'N_ODE': 800, 'N_AST': 4856}
+audit logistic 1547830037 crossover: contrast=0.004526572241658144 actual=5500 reserved=18000 counts={'N_attempt': 16, 'N_f': 0, 'N_ODE': 824, 'N_AST': 4660}
+audit logistic 3437852538 crossover: unsupported; no replacement
+audit logistic 1406512357 crossover: contrast=0.10473412278564531 actual=5096 reserved=18000 counts={'N_attempt': 16, 'N_f': 0, 'N_ODE': 786, 'N_AST': 4294}
+audit logistic 2609157378 crossover: contrast=0.10645502644862281 actual=2336 reserved=18000 counts={'N_attempt': 16, 'N_f': 0, 'N_ODE': 576, 'N_AST': 1744}
+audit logistic 1977793173 crossover: contrast=0.0 actual=1744 reserved=18000 counts={'N_attempt': 16, 'N_f': 0, 'N_ODE': 736, 'N_AST': 992}
+audit logistic 1804478120 crossover: contrast=0.21935544394994444 actual=3576 reserved=18000 counts={'N_attempt': 16, 'N_f': 0, 'N_ODE': 768, 'N_AST': 2792}
+audit logistic 2004977500 crossover: contrast=-0.0006488059348013775 actual=2064 reserved=18000 counts={'N_attempt': 16, 'N_f': 0, 'N_ODE': 768, 'N_AST': 1280}
+audit logistic 2825200048 crossover: contrast=-0.050121227783122446 actual=4230 reserved=18000 counts={'N_attempt': 16, 'N_f': 0, 'N_ODE': 864, 'N_AST': 3350}
+audit logistic 2847398213 crossover: contrast=0.0 actual=3632 reserved=18000 counts={'N_attempt': 16, 'N_f': 0, 'N_ODE': 832, 'N_AST': 2784}
+audit logistic 2918653155 crossover: contrast=0.0 actual=5328 reserved=18000 counts={'N_attempt': 16, 'N_f': 0, 'N_ODE': 704, 'N_AST': 4608}
+audit logistic 1612002254 crossover: contrast=0.0 actual=6672 reserved=18000 counts={'N_attempt': 16, 'N_f': 0, 'N_ODE': 768, 'N_AST': 5888}
+audit lotka 2534190161 delete: contrast=-0.017829595224569093 actual=5824 reserved=18000 counts={'N_attempt': 16, 'N_f': 0, 'N_ODE': 800, 'N_AST': 5008}
+audit lotka 2277568435 delete: contrast=0.0 actual=6144 reserved=18000 counts={'N_attempt': 16, 'N_f': 0, 'N_ODE': 384, 'N_AST': 5744}
+audit lotka 3807677895 delete: contrast=0.003431801555897035 actual=5376 reserved=18000 counts={'N_attempt': 16, 'N_f': 0, 'N_ODE': 384, 'N_AST': 4976}
+audit lotka 585662432 delete: contrast=0.02475405945813769 actual=9600 reserved=18000 counts={'N_attempt': 16, 'N_f': 0, 'N_ODE': 648, 'N_AST': 8936}
+audit lotka 3248109056 delete: contrast=-0.19084277870808486 actual=10808 reserved=18000 counts={'N_attempt': 16, 'N_f': 0, 'N_ODE': 768, 'N_AST': 10024}
+audit lotka 1519804287 delete: contrast=-0.07796601387386104 actual=5512 reserved=18000 counts={'N_attempt': 16, 'N_f': 0, 'N_ODE': 512, 'N_AST': 4984}
+audit lotka 2194297862 delete: contrast=0.0 actual=12132 reserved=18000 counts={'N_attempt': 16, 'N_f': 0, 'N_ODE': 768, 'N_AST': 11348}
+audit lotka 1159831462 delete: contrast=-0.012804115992064657 actual=6336 reserved=18000 counts={'N_attempt': 16, 'N_f': 0, 'N_ODE': 728, 'N_AST': 5592}
+audit lotka 2454125364 delete: contrast=-0.005712507291240565 actual=3920 reserved=18000 counts={'N_attempt': 16, 'N_f': 0, 'N_ODE': 608, 'N_AST': 3296}
+audit lotka 2066579940 delete: contrast=0.012741499719760595 actual=8328 reserved=18000 counts={'N_attempt': 16, 'N_f': 0, 'N_ODE': 576, 'N_AST': 7736}
+audit lotka 2585373055 delete: contrast=0.044176737659377775 actual=4848 reserved=18000 counts={'N_attempt': 16, 'N_f': 0, 'N_ODE': 768, 'N_AST': 4064}
+audit lotka 2474711579 delete: contrast=-0.03859924293849065 actual=7800 reserved=18000 counts={'N_attempt': 16, 'N_f': 0, 'N_ODE': 768, 'N_AST': 7016}
+audit lotka 1499337546 delete: contrast=-0.022499376712419944 actual=13488 reserved=18000 counts={'N_attempt': 16, 'N_f': 0, 'N_ODE': 768, 'N_AST': 12704}
+audit lotka 1124280241 delete: contrast=-0.009935485136066763 actual=6320 reserved=18000 counts={'N_attempt': 16, 'N_f': 0, 'N_ODE': 768, 'N_AST': 5536}
+audit lotka 198351990 delete: contrast=0.0 actual=5224 reserved=18000 counts={'N_attempt': 16, 'N_f': 0, 'N_ODE': 576, 'N_AST': 4632}
+audit lotka 133966587 delete: contrast=-0.016257498616760763 actual=3048 reserved=18000 counts={'N_attempt': 16, 'N_f': 0, 'N_ODE': 480, 'N_AST': 2552}
+audit lotka 500047782 crossover: contrast=-0.013199141975882234 actual=10824 reserved=18000 counts={'N_attempt': 16, 'N_f': 0, 'N_ODE': 768, 'N_AST': 10040}
+audit lotka 659797959 crossover: contrast=-0.011840084821046898 actual=7704 reserved=18000 counts={'N_attempt': 16, 'N_f': 0, 'N_ODE': 576, 'N_AST': 7112}
+audit lotka 770126846 crossover: contrast=0.0051876137265958015 actual=7136 reserved=18000 counts={'N_attempt': 16, 'N_f': 0, 'N_ODE': 600, 'N_AST': 6520}
+audit lotka 1555638076 crossover: contrast=-0.03614185636951673 actual=9088 reserved=18000 counts={'N_attempt': 16, 'N_f': 0, 'N_ODE': 576, 'N_AST': 8496}
+audit lotka 2702563765 crossover: contrast=-0.00020331812253821663 actual=7864 reserved=18000 counts={'N_attempt': 16, 'N_f': 0, 'N_ODE': 620, 'N_AST': 7228}
+audit lotka 3009422778 crossover: contrast=0.06946684649936435 actual=8376 reserved=18000 counts={'N_attempt': 16, 'N_f': 0, 'N_ODE': 768, 'N_AST': 7592}
+audit lotka 3142502774 crossover: contrast=0.05775918822070358 actual=7192 reserved=18000 counts={'N_attempt': 16, 'N_f': 0, 'N_ODE': 672, 'N_AST': 6504}
+audit lotka 1844097632 crossover: contrast=0.02330066711652977 actual=11880 reserved=18000 counts={'N_attempt': 16, 'N_f': 0, 'N_ODE': 768, 'N_AST': 11096}
+audit lotka 4106339453 crossover: contrast=0.0 actual=8592 reserved=18000 counts={'N_attempt': 16, 'N_f': 0, 'N_ODE': 768, 'N_AST': 7808}
+audit lotka 3816746613 crossover: contrast=0.0 actual=6808 reserved=18000 counts={'N_attempt': 16, 'N_f': 0, 'N_ODE': 672, 'N_AST': 6120}
+audit lotka 3036112858 crossover: contrast=0.0 actual=6896 reserved=18000 counts={'N_attempt': 16, 'N_f': 0, 'N_ODE': 576, 'N_AST': 6304}
+audit lotka 3080698880 crossover: contrast=0.03370177263278046 actual=8896 reserved=18000 counts={'N_attempt': 16, 'N_f': 0, 'N_ODE': 576, 'N_AST': 8304}
+audit lotka 1288379677 crossover: contrast=0.0990071054404488 actual=7432 reserved=18000 counts={'N_attempt': 16, 'N_f': 0, 'N_ODE': 768, 'N_AST': 6648}
+audit lotka 2757115684 crossover: contrast=-0.08374036349605413 actual=7336 reserved=18000 counts={'N_attempt': 16, 'N_f': 0, 'N_ODE': 576, 'N_AST': 6744}
+audit lotka 3303829657 crossover: contrast=0.0 actual=8160 reserved=18000 counts={'N_attempt': 16, 'N_f': 0, 'N_ODE': 704, 'N_AST': 7440}
+audit lotka 3915912304 crossover: contrast=-0.004666806265863122 actual=5104 reserved=18000 counts={'N_attempt': 16, 'N_f': 0, 'N_ODE': 480, 'N_AST': 4608}
+audit sphere 1733976841 delete: contrast=0.0 actual=2947 reserved=18000 counts={'N_attempt': 16, 'N_f': 1231, 'N_ODE': 0, 'N_AST': 1700}
+audit sphere 119854858 delete: contrast=0.0 actual=2598 reserved=18000 counts={'N_attempt': 16, 'N_f': 1382, 'N_ODE': 0, 'N_AST': 1200}
+audit sphere 1361705893 delete: contrast=0.0793172185883447 actual=3620 reserved=18000 counts={'N_attempt': 16, 'N_f': 1264, 'N_ODE': 0, 'N_AST': 2340}
+audit sphere 3596639338 delete: contrast=-0.05382725139307959 actual=4948 reserved=18000 counts={'N_attempt': 16, 'N_f': 1312, 'N_ODE': 0, 'N_AST': 3620}
+audit sphere 3661067948 delete: contrast=0.10676946092583028 actual=3160 reserved=18000 counts={'N_attempt': 16, 'N_f': 1344, 'N_ODE': 0, 'N_AST': 1800}
+audit sphere 3975439377 delete: contrast=0.004946200463963046 actual=2555 reserved=18000 counts={'N_attempt': 16, 'N_f': 1419, 'N_ODE': 0, 'N_AST': 1120}
+audit sphere 2079337101 delete: contrast=0.0 actual=3642 reserved=18000 counts={'N_attempt': 16, 'N_f': 1226, 'N_ODE': 0, 'N_AST': 2400}
+audit sphere 1939330496 delete: contrast=0.0 actual=4380 reserved=18000 counts={'N_attempt': 16, 'N_f': 1264, 'N_ODE': 0, 'N_AST': 3100}
+audit sphere 2635310071 delete: contrast=0.0 actual=3626 reserved=18000 counts={'N_attempt': 16, 'N_f': 1450, 'N_ODE': 0, 'N_AST': 2160}
+audit sphere 2986952997 delete: contrast=0.0 actual=1726 reserved=18000 counts={'N_attempt': 16, 'N_f': 1090, 'N_ODE': 0, 'N_AST': 620}
+audit sphere 2020485102 delete: contrast=0.0 actual=3787 reserved=18000 counts={'N_attempt': 16, 'N_f': 1411, 'N_ODE': 0, 'N_AST': 2360}
+audit sphere 293969251 delete: contrast=0.0 actual=3160 reserved=18000 counts={'N_attempt': 16, 'N_f': 1404, 'N_ODE': 0, 'N_AST': 1740}
+audit sphere 3978187340 delete: contrast=0.0009083904892046579 actual=3028 reserved=18000 counts={'N_attempt': 16, 'N_f': 1652, 'N_ODE': 0, 'N_AST': 1360}
+audit sphere 1898977658 delete: contrast=0.08619915409032264 actual=3256 reserved=18000 counts={'N_attempt': 16, 'N_f': 1200, 'N_ODE': 0, 'N_AST': 2040}
+audit sphere 3842049848 delete: contrast=0.08064316273964589 actual=3271 reserved=18000 counts={'N_attempt': 16, 'N_f': 1415, 'N_ODE': 0, 'N_AST': 1840}
+audit sphere 2203390509 delete: contrast=-0.30130725575890804 actual=2161 reserved=18000 counts={'N_attempt': 16, 'N_f': 1325, 'N_ODE': 0, 'N_AST': 820}
+audit sphere 1494245461 crossover: contrast=0.0 actual=3544 reserved=18000 counts={'N_attempt': 16, 'N_f': 1008, 'N_ODE': 0, 'N_AST': 2520}
+audit sphere 3013796976 crossover: contrast=0.0 actual=3083 reserved=18000 counts={'N_attempt': 16, 'N_f': 1367, 'N_ODE': 0, 'N_AST': 1700}
+audit sphere 4088544477 crossover: contrast=0.0 actual=2224 reserved=18000 counts={'N_attempt': 16, 'N_f': 1248, 'N_ODE': 0, 'N_AST': 960}
+audit sphere 3753656706 crossover: contrast=-0.014260794094302975 actual=4838 reserved=18000 counts={'N_attempt': 16, 'N_f': 1342, 'N_ODE': 0, 'N_AST': 3480}
+audit sphere 2550078787 crossover: contrast=-0.18455766832776965 actual=2952 reserved=18000 counts={'N_attempt': 16, 'N_f': 1336, 'N_ODE': 0, 'N_AST': 1600}
+audit sphere 1511349691 crossover: contrast=0.0 actual=2413 reserved=18000 counts={'N_attempt': 16, 'N_f': 1497, 'N_ODE': 0, 'N_AST': 900}
+audit sphere 3310149721 crossover: contrast=-0.0718662925453945 actual=4278 reserved=18000 counts={'N_attempt': 16, 'N_f': 1262, 'N_ODE': 0, 'N_AST': 3000}
+audit sphere 1871884463 crossover: contrast=0.19977774851181884 actual=5000 reserved=18000 counts={'N_attempt': 16, 'N_f': 1484, 'N_ODE': 0, 'N_AST': 3500}
+audit sphere 1698999033 crossover: contrast=-0.024970683117148895 actual=3760 reserved=18000 counts={'N_attempt': 16, 'N_f': 1344, 'N_ODE': 0, 'N_AST': 2400}
+audit sphere 3407911848 crossover: contrast=-0.2420429442592506 actual=2863 reserved=18000 counts={'N_attempt': 16, 'N_f': 1267, 'N_ODE': 0, 'N_AST': 1580}
+audit sphere 3143001545 crossover: contrast=0.0010662895919129056 actual=5080 reserved=18000 counts={'N_attempt': 16, 'N_f': 1344, 'N_ODE': 0, 'N_AST': 3720}
+audit sphere 4122491183 crossover: contrast=0.0007375351817668074 actual=2597 reserved=18000 counts={'N_attempt': 16, 'N_f': 1101, 'N_ODE': 0, 'N_AST': 1480}
+audit sphere 1168717553 crossover: contrast=0.0 actual=4374 reserved=18000 counts={'N_attempt': 16, 'N_f': 1158, 'N_ODE': 0, 'N_AST': 3200}
+audit sphere 1656354649 crossover: contrast=0.0 actual=4349 reserved=18000 counts={'N_attempt': 16, 'N_f': 1353, 'N_ODE': 0, 'N_AST': 2980}
+audit sphere 1480133279 crossover: contrast=0.0 actual=4466 reserved=18000 counts={'N_attempt': 16, 'N_f': 1170, 'N_ODE': 0, 'N_AST': 3280}
+audit sphere 4119186506 crossover: contrast=0.25801437754937984 actual=3645 reserved=18000 counts={'N_attempt': 16, 'N_f': 989, 'N_ODE': 0, 'N_AST': 2640}
+training Full SELC: charged=2062887, actual=873804, elapsed=13.803
+training counters: {"Random Symbolic Search": {"N_attempt": 1605, "N_f": 46902, "N_ODE": 56862, "N_AST": 551674}, "Fixed-Policy GP": {"N_attempt": 1926, "N_f": 57835, "N_ODE": 65486, "N_AST": 556836}, "Full SELC": {"N_attempt": 2640, "N_f": 70696, "N_ODE": 86770, "N_AST": 713698}}
+audits=93/96; nonzero=58; positive=29; negative=29; zero=35
+actual branch work=484917; reserved=1674000; unused=1189083; branch attempts=1488
+alpha=0.05, allocated alpha=0.0016666666666666668, min_gain=0.02, tolerance=0.05, contexts=1
+action environment n mean EB_radius H_radius EB_LCB EB_UCB H_LCB H_UCB
+replace logistic 0 None inf inf -1.0 1.0 -1.0 1.0
+replace lotka 0 None inf inf -1.0 1.0 -1.0 1.0
+replace sphere 0 None inf inf -1.0 1.0 -1.0 1.0
+eligibility replace: False
+point logistic 0 None inf inf -1.0 1.0 -1.0 1.0
+point lotka 0 None inf inf -1.0 1.0 -1.0 1.0
+point sphere 0 None inf inf -1.0 1.0 -1.0 1.0
+eligibility point: False
+delete logistic 14 -0.012453940643973307 2.895560060030208 1.0064134932504554 -1.0 1.0 -1.0 0.993959552606482
+delete lotka 16 -0.01920890725627408 2.473769759795025 0.9414136202923832 -1.0 1.0 -0.9606225275486573 0.9222047130361091
+delete sphere 16 0.0002280675090827241 2.511608924333037 0.9414136202923832 -1.0 1.0 -0.9411855527833004 0.941641687801466
+eligibility delete: False
+crossover logistic 15 0.016294030515788833 2.675420457597101 0.9722878062093955 -1.0 1.0 -0.9559937756936067 0.9885818367251843
+crossover lotka 16 0.00866447641159509 2.4633907555019627 0.9414136202923832 -1.0 1.0 -0.9327491438807881 0.9500780967039782
+crossover sphere 16 -0.004881401969311767 2.536684364660078 0.9414136202923832 -1.0 1.0 -0.9462950222616949 0.9365322183230714
+eligibility crossover: False
+restart logistic 0 None 0.0 0.0 0.0 0.0 0.0 0.0
+restart lotka 0 None 0.0 0.0 0.0 0.0 0.0 0.0
+restart sphere 0 None 0.0 0.0 0.0 0.0 0.0 0.0
+largest cell n: 16
+zero-variance EB radius at largest cell: 2.4214474717489893
+necessary n for positive gain at mean=1: 39
+necessary n for equivalence width at boundary mean=1: 728
+necessary n for equivalence width at interior mean: 1454
+causal diagnostics: {(('replace', 'point', 'delete', 'crossover', 'restart'), 0, 0): {'eligible': 0, 'robust_gain': 0.0}}
+proposed policies: {}
+independent validation: NOT RUN; no causal proposal; independent LCBs=N/A
+policy authorized: False
+final action probabilities: {'replace': 0.2, 'point': 0.2, 'delete': 0.2, 'crossover': 0.2, 'restart': 0.2}
+validation work: {"Random Symbolic Search": 0, "Fixed-Policy GP": 0, "Full SELC": 0}
+deployment Random Symbolic Search: elapsed=15.917
+deployment Fixed-Policy GP: elapsed=18.068
+deployment Full SELC: elapsed=20.287
+Random Symbolic Search: {"success": 7, "n": 16, "rate": 0.4375, "work": 59096.5625, "attempts": 60.1875, "ntr": 0.125, "actual": 308973, "counters": {"N_attempt": 881, "N_f": 37308, "N_ODE": 16432, "N_AST": 254352}}
+Fixed-Policy GP: {"success": 5, "n": 16, "rate": 0.3125, "work": 69218.125, "attempts": 67.75, "ntr": 0, "actual": 257269, "counters": {"N_attempt": 900, "N_f": 41053, "N_ODE": 16332, "N_AST": 198984}}
+Full SELC: {"success": 5, "n": 16, "rate": 0.3125, "work": 69218.125, "attempts": 67.75, "ntr": 0, "actual": 257269, "counters": {"N_attempt": 900, "N_f": 41053, "N_ODE": 16332, "N_AST": 198984}}
+family | Random | GP | SELC (successes/n)
+logistic | 4/4 | 4/4 | 4/4
+mean selection error logistic: 3.594553357196545e-05 | 0.0001787444775710486 | 0.0001787444775710486
+lotka | 1/4 | 0/4 | 0/4
+mean selection error lotka: 0.0021286296427847446 | 0.0027024609002198464 | 0.0027024609002198464
+sphere | 2/4 | 1/4 | 1/4
+mean selection error sphere: 0.04776149032978102 | 0.03846581108198714 | 0.03846581108198714
+rosenbrock | 0/4 | 0/4 | 0/4
+mean selection error rosenbrock: 1.0 | 1.0 | 1.0
+paired records: family, seed, method: success, capped_work, capped_attempts, selection_error, heldout_error
+logistic 1258876538: Random Symbolic Search=1,1542,2,8.661882916977314e-05,6.494511975010642e-05 | Fixed-Policy GP=1,1542,2,8.661882916977314e-05,6.494511975010642e-05 | Full SELC=1,1542,2,8.661882916977314e-05,6.494511975010642e-05
+logistic 2048843833: Random Symbolic Search=1,2691,7,2.1151286098723417e-06,2.1283957525507794e-06 | Fixed-Policy GP=1,1692,10,0.00018230161551868295,0.0009399417977864813 | Full SELC=1,1692,10,0.00018230161551868295,0.0009399417977864813
+logistic 247923208: Random Symbolic Search=1,1724,4,3.4462506980340335e-05,3.59354553385028e-05 | Fixed-Policy GP=1,928,8,0.00042547179606786226,0.0007745573503098419 | Full SELC=1,928,8,0.00042547179606786226,0.0007745573503098419
+logistic 20196445: Random Symbolic Search=1,2156,4,2.0585669527875988e-05,1.6439022980354412e-05 | Fixed-Policy GP=1,2156,4,2.0585669527875988e-05,1.6439022980354412e-05 | Full SELC=1,2156,4,2.0585669527875988e-05,1.6439022980354412e-05
+lotka 630325066: Random Symbolic Search=1,32184,60,0.00021596830853820755,0.0002959129586466171 | Fixed-Policy GP=0,100000,96,0.004889624946184855,inf | Full SELC=0,100000,96,0.004889624946184855,inf
+lotka 505226713: Random Symbolic Search=0,100000,96,0.0035174448379142855,inf | Fixed-Policy GP=0,100000,96,0.00019352459378548206,0.0036126150503527086 | Full SELC=0,100000,96,0.00019352459378548206,0.0036126150503527086
+lotka 3191614144: Random Symbolic Search=0,100000,96,0.0037285786676215836,inf | Fixed-Policy GP=0,100000,96,0.004674167303844146,inf | Full SELC=0,100000,96,0.004674167303844146,inf
+lotka 3630363250: Random Symbolic Search=0,100000,96,0.0010525267570649023,inf | Fixed-Policy GP=0,100000,96,0.0010525267570649023,inf | Full SELC=0,100000,96,0.0010525267570649023,inf
+sphere 2674926329: Random Symbolic Search=1,4076,18,0.009352553793481877,0.05021486998561872 | Fixed-Policy GP=0,100000,96,0.007790847352191765,0.11077660119348065 | Full SELC=0,100000,96,0.007790847352191765,0.11077660119348065
+sphere 2491471724: Random Symbolic Search=0,100000,96,0.03553144799302378,0.21409076976127206 | Fixed-Policy GP=0,100000,96,0.0029143727052698687,0.1380407507017355 | Full SELC=0,100000,96,0.0029143727052698687,0.1380407507017355
+sphere 3909154618: Random Symbolic Search=1,1172,4,0.06575895599230448,0.03745447651891043 | Fixed-Policy GP=1,1172,4,0.06575895599230448,0.03745447651891043 | Full SELC=1,1172,4,0.06575895599230448,0.03745447651891043
+sphere 2220622227: Random Symbolic Search=0,100000,96,0.08040300354031393,inf | Fixed-Policy GP=0,100000,96,0.07739906827818244,0.1243269223230607 | Full SELC=0,100000,96,0.07739906827818244,0.1243269223230607
+rosenbrock 1792014898: Random Symbolic Search=0,100000,96,1.0,inf | Fixed-Policy GP=0,100000,96,1.0,inf | Full SELC=0,100000,96,1.0,inf
+rosenbrock 2800094139: Random Symbolic Search=0,100000,96,1.0,inf | Fixed-Policy GP=0,100000,96,1.0,inf | Full SELC=0,100000,96,1.0,inf
+rosenbrock 4059128468: Random Symbolic Search=0,100000,96,1.0,inf | Fixed-Policy GP=0,100000,96,1.0,inf | Full SELC=0,100000,96,1.0,inf
+rosenbrock 2192406167: Random Symbolic Search=0,100000,96,1.0,inf | Fixed-Policy GP=0,100000,96,1.0,inf | Full SELC=0,100000,96,1.0,inf
+method | success | mean capped work | NTR vs GP | train actual | train charged | validation | test actual | total actual | total charged
+Random Symbolic Search | 7/16 (43.75%) | 59096.562 | 12.50% | 657043 | 657043 | 0 | 308973 | 966016 | 966016
+Fixed-Policy GP | 5/16 (31.25%) | 69218.125 | 0.00% | 682083 | 682083 | 0 | 257269 | 939352 | 939352
+Full SELC | 5/16 (31.25%) | 69218.125 | 0.00% | 873804 | 2062887 | 0 | 257269 | 1131073 | 2320156
+additional meta-training+validation overhead actual=191721, charged=1380804; capped deployment saving=0.0
+strict break-even tasks (actual / charged overhead): NONE (no positive savings)
+No transfer under fallback is not proof of safe transfer. Equal caps do not imply equal work. Deterministic operation counts exclude fitting arithmetic, tree manipulation, and statistical overhead.
+elapsed_seconds=20.288

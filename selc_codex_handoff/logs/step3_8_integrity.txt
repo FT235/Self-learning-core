@@ -1,0 +1,4 @@
+Step 3.7 archive files byte-identical: 43/43
+All prior tests and all selc modules unchanged.
+Historical task IDs overlap (Steps 3.5, 3.6, 3.7 manifests inspected): 0
+Original archive SHA-256: 6efe0a2151c8f1e5fe49b420d6a09c84dd1c88b7eede34c8354b69d797be4a3f

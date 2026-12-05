@@ -1,0 +1,19 @@
+# SELC Step 3.5 — diagnostic, not certification
+
+## Changes
+- Existing testbeds already evaluated two independently drawn initial conditions per split. Fit and selection now use deliberately separated ICs, with mixed and same-sign corners respectively for Lotka. Test starts, reference solver, ledger, and final pooled MSE threshold are unchanged. Candidate fitting/selection minimizes the worse of the two per-trajectory MSEs; ODE MDL uses twice the model code length plus the original residual code. Tournament pressure includes a fixed 0.005 per model bit in threshold-normalized error units. All methods use identical generation, evaluation and fitting mechanisms except their search actions.
+- Deterministic simulator parameter generation is memoized as immutable tuples (fresh arrays returned); no discovered expression or cross-task solution is cached. All RHS/objective/AST/attempt charges remain in force.
+- `causal.py` is append-only relative to Step 3.4. Empirical Bernstein (Maurer & Pontil, 2009, Theorem 4, https://arxiv.org/abs/0907.3740): for iid paired D in [-1,1], radius = sqrt(2*s^2*log(4/alpha)/n) + 14*log(4/alpha)/(3*(n-1)); unbiased variance, two-sided union bound, true range 2; n<2 abstains. Old Hoeffding code unchanged, and is retained for independent policy-level validation. No post-hoc selection of a tighter interval. Existing simultaneous alpha allocation and minimum gain/tolerance preserved.
+- Benchmark preassigns deletion/crossover vs restart, 16 tasks per action in each of 3 families (96 planned). 3 warmups lacked full legal support; no replacements. The estimand is conditional on the eligible warmup context, not all states. Fresh pseudorandom task/stream manifests are printed. The iid guarantee is conditional on the task-generation model; finite fixtures are not a proof of universal coverage or transfer. Rosenbrock always uses baseline in the new deployment script because it was not in the causal training domain.
+- The original independent validation gate runs only after a causal-authorized proposal. No proposal passed, so no policy-level LCB exists.
+- Original 85 cases and new 16 cases passed. Original test files and foundation.py are byte-identical; original causal.py is an exact byte prefix of the new module. Original testbeds functions remain present, with deliberately modified IC design and deterministic parameter generation. Historical logs are preserved; rerunning older scripts against the upgraded engine need not reproduce those logs.
+
+## Executed results
+- `pytest -q`: 101 passed in 1.73s.
+- `python run_step3_5_benchmark.py`: 20.288s; 93 audits (58 nonzero); random 7/16, GP 5/16, SELC 5/16. All six measured EB intervals [-1,1]. No policy update or break-even.
+- `python run_step3_5_lotka_diagnostic.py`: 4.643s; optional matched replay needs the original Step 3.4 archive (pass its path as argument). Uses the benchmark's same four Lotka instances and seeds for both engines. No tuning after test. Old random 2/4, new random 1/4; old GP 1/4, new GP 0/4. GP selection passes 2->1, false selection successes 1->1. Thus better trajectory coverage does not empirically solve overfitting here. Old/new selection scores are not directly comparable (pooled vs worst). Combined recorded test + benchmark + diagnostic time 26.661s.
+
+## Limitations
+Equal caps, not equal expenditure or tuning opportunities. Four held-out tasks per family, not a confirmatory sample. The work proxy does not count every linear algebra operation, tree manipulation, or statistical operation. Empirical Bernstein is wider than Hoeffding at this n because of the finite-sample range term. No universal no-negative-transfer guarantee. Full search-state ICP and independent marginal term ablations remain pending. No claims of GP superiority or self-evolution.
+
+Raw outputs in logs/step3_5_*.txt. Reproduce from this directory using `pytest -q` and `python run_step3_5_benchmark.py`.

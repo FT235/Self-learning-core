@@ -1,0 +1,305 @@
+SELC Step 3.3 | deterministic equal-cap pilot | NOT a confirmatory benchmark
+families=('logistic', 'lotka', 'sphere', 'rosenbrock') train=48 validation=16 sealed_test=16
+train caps: work=80000, attempts=48; validation/test caps: work=100000, attempts=96; paired branch work=5000; branch attempt cap=2
+work=N_attempt+N_f+N_ODE+N_AST; unsuccessful runs charged full caps in primary costs
+ODE success: held-out trajectory MSE <= 0.001; OPT success: held-out normalized target shortfall <= 0.08
+OPT target=min(-0.15, best initial probe normalized value); no hidden optimum supplied
+Training allocations are equal caps; fixed baselines cannot adapt by definition.
+training completed: Random Symbolic Search; charged=330437; actual=330437
+training completed: Fixed-Policy GP; charged=353494; actual=353494
+audit logistic 11000: contrast=0.0, work=516, reserved=10000, branches=(514, 2)
+audit logistic 11001: contrast=0.0, work=4, reserved=10000, branches=(2, 2)
+audit logistic 11002: contrast=0.0, work=388, reserved=10000, branches=(194, 194)
+audit logistic 11003: contrast=0.0, work=4, reserved=10000, branches=(2, 2)
+audit logistic 11004: contrast=-0.05403508753618591, work=452, reserved=10000, branches=(258, 194)
+audit logistic 11005: contrast=0.0, work=1156, reserved=10000, branches=(578, 578)
+audit logistic 11006: contrast=0.0, work=452, reserved=10000, branches=(194, 258)
+audit logistic 11007: contrast=0.0, work=324, reserved=10000, branches=(130, 194)
+audit logistic 11008: contrast=0.0, work=516, reserved=10000, branches=(258, 258)
+audit logistic 11009: contrast=0.0, work=964, reserved=10000, branches=(194, 770)
+audit logistic 11010: contrast=0.0, work=1028, reserved=10000, branches=(258, 770)
+audit logistic 11011: contrast=0.0, work=580, reserved=10000, branches=(194, 386)
+audit lotka 11000: contrast=0.024322715466214895, work=676, reserved=10000, branches=(674, 2)
+audit lotka 11001: contrast=0.0, work=4, reserved=10000, branches=(2, 2)
+audit lotka 11002: contrast=0.0, work=964, reserved=10000, branches=(290, 674)
+audit lotka 11003: contrast=0.0, work=868, reserved=10000, branches=(866, 2)
+audit lotka 11004: contrast=0.0, work=292, reserved=10000, branches=(290, 2)
+audit lotka 11005: contrast=0.0, work=2116, reserved=10000, branches=(1058, 1058)
+audit lotka 11006: contrast=0.0, work=1540, reserved=10000, branches=(482, 1058)
+audit lotka 11007: contrast=0.0, work=644, reserved=10000, branches=(642, 2)
+audit lotka 11008: contrast=-0.020328337926572404, work=676, reserved=10000, branches=(386, 290)
+audit lotka 11009: contrast=0.007191216299269443, work=1732, reserved=10000, branches=(482, 1250)
+audit lotka 11010: contrast=0.06335643973757754, work=292, reserved=10000, branches=(290, 2)
+audit lotka 11011: contrast=0.0, work=1924, reserved=10000, branches=(1058, 866)
+audit sphere 11000: contrast=0.0, work=211, reserved=10000, branches=(209, 2)
+audit sphere 11001: contrast=0.0, work=4, reserved=10000, branches=(2, 2)
+audit sphere 11002: contrast=0.0, work=490, reserved=10000, branches=(287, 203)
+audit sphere 11003: contrast=0.0, work=592, reserved=10000, branches=(590, 2)
+audit sphere 11004: contrast=0.0, work=423, reserved=10000, branches=(212, 211)
+audit sphere 11005: contrast=-0.031079048842299062, work=918, reserved=10000, branches=(470, 448)
+audit sphere 11006: contrast=0.36664599049957214, work=810, reserved=10000, branches=(220, 590)
+audit sphere 11007: contrast=0.0, work=416, reserved=10000, branches=(208, 208)
+audit sphere 11008: contrast=0.0, work=582, reserved=10000, branches=(291, 291)
+audit sphere 11009: contrast=0.0, work=765, reserved=10000, branches=(205, 560)
+audit sphere 11010: contrast=0.0, work=869, reserved=10000, branches=(306, 563)
+audit sphere 11011: contrast=0.0, work=756, reserved=10000, branches=(370, 386)
+audit rosenbrock 11000: contrast=0.0, work=101, reserved=10000, branches=(99, 2)
+audit rosenbrock 11001: contrast=0.0, work=802, reserved=10000, branches=(800, 2)
+audit rosenbrock 11002: contrast=0.0, work=383, reserved=10000, branches=(234, 149)
+audit rosenbrock 11003: contrast=0.0, work=4, reserved=10000, branches=(2, 2)
+audit rosenbrock 11004: contrast=0.0, work=326, reserved=10000, branches=(115, 211)
+audit rosenbrock 11005: contrast=0.0, work=918, reserved=10000, branches=(470, 448)
+audit rosenbrock 11006: contrast=0.0, work=1180, reserved=10000, branches=(590, 590)
+audit rosenbrock 11007: contrast=0.0, work=233, reserved=10000, branches=(134, 99)
+audit rosenbrock 11008: contrast=0.0, work=636, reserved=10000, branches=(350, 286)
+audit rosenbrock 11009: contrast=0.0, work=590, reserved=10000, branches=(30, 560)
+audit rosenbrock 11010: contrast=0.0, work=869, reserved=10000, branches=(306, 563)
+audit rosenbrock 11011: contrast=0.0, work=1072, reserved=10000, branches=(526, 546)
+training completed: Full SELC; charged=842997; actual=395059
+training charged work: {"Random Symbolic Search": 330437, "Fixed-Policy GP": 353494, "Full SELC": 842997}
+training actual counters: {"Random Symbolic Search": {"N_attempt": 2101, "N_f": 58084, "N_ODE": 37820, "N_AST": 232432}, "Fixed-Policy GP": {"N_attempt": 2053, "N_f": 67755, "N_ODE": 47080, "N_AST": 236606}, "Full SELC": {"N_attempt": 2304, "N_f": 72605, "N_ODE": 54324, "N_AST": 265826}}
+paired audits=48, branch actual work=32062, reserved=480000
+audit contrasts: [0.0, 0.0, 0.0, 0.0, -0.05403509, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.02432272, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -0.02032834, 0.00719122, 0.06335644, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -0.03107905, 0.36664599, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+causal interval alpha=0.0001388888888888889, min_gain=0.02, equivalence_tolerance=0.05
+context=(('replace', 'point', 'crossover', 'restart'), 2, 0); diagnostics={'eligible': 0, 'robust_gain': 0.0}
+  replace logistic n=0 mean=None LCB=-1.0 UCB=1.0
+  replace lotka n=0 mean=None LCB=-1.0 UCB=1.0
+  replace sphere n=1 mean=0.0 LCB=-1.0 UCB=1.0
+  replace rosenbrock n=0 mean=None LCB=-1.0 UCB=1.0
+  replace worst_LCB=-1.0 span=2.0 eligible=False
+  point logistic n=0 mean=None LCB=-1.0 UCB=1.0
+  point lotka n=0 mean=None LCB=-1.0 UCB=1.0
+  point sphere n=3 mean=0.12221533016652404 LCB=-1.0 UCB=1.0
+  point rosenbrock n=2 mean=0.0 LCB=-1.0 UCB=1.0
+  point worst_LCB=-1.0 span=2.0 eligible=False
+  crossover logistic n=0 mean=None LCB=-1.0 UCB=1.0
+  crossover lotka n=0 mean=None LCB=-1.0 UCB=1.0
+  crossover sphere n=0 mean=None LCB=-1.0 UCB=1.0
+  crossover rosenbrock n=0 mean=None LCB=-1.0 UCB=1.0
+  crossover worst_LCB=-1.0 span=2.0 eligible=False
+  restart logistic n=0 mean=None LCB=0.0 UCB=0.0
+  restart lotka n=0 mean=None LCB=0.0 UCB=0.0
+  restart sphere n=0 mean=None LCB=0.0 UCB=0.0
+  restart rosenbrock n=0 mean=None LCB=0.0 UCB=0.0
+context=(('replace', 'point', 'crossover', 'restart'), 2, 1); diagnostics={'eligible': 0, 'robust_gain': 0.0}
+  replace logistic n=0 mean=None LCB=-1.0 UCB=1.0
+  replace lotka n=0 mean=None LCB=-1.0 UCB=1.0
+  replace sphere n=0 mean=None LCB=-1.0 UCB=1.0
+  replace rosenbrock n=0 mean=None LCB=-1.0 UCB=1.0
+  replace worst_LCB=-1.0 span=2.0 eligible=False
+  point logistic n=2 mean=0.0 LCB=-1.0 UCB=1.0
+  point lotka n=2 mean=0.03167821986878877 LCB=-1.0 UCB=1.0
+  point sphere n=1 mean=0.0 LCB=-1.0 UCB=1.0
+  point rosenbrock n=0 mean=None LCB=-1.0 UCB=1.0
+  point worst_LCB=-1.0 span=2.0 eligible=False
+  crossover logistic n=1 mean=0.0 LCB=-1.0 UCB=1.0
+  crossover lotka n=1 mean=0.0 LCB=-1.0 UCB=1.0
+  crossover sphere n=1 mean=0.0 LCB=-1.0 UCB=1.0
+  crossover rosenbrock n=0 mean=None LCB=-1.0 UCB=1.0
+  crossover worst_LCB=-1.0 span=2.0 eligible=False
+  restart logistic n=0 mean=None LCB=0.0 UCB=0.0
+  restart lotka n=0 mean=None LCB=0.0 UCB=0.0
+  restart sphere n=0 mean=None LCB=0.0 UCB=0.0
+  restart rosenbrock n=0 mean=None LCB=0.0 UCB=0.0
+context=(('replace', 'point', 'delete', 'crossover', 'restart'), 2, 0); diagnostics={'eligible': 0, 'robust_gain': 0.0}
+  replace logistic n=0 mean=None LCB=-1.0 UCB=1.0
+  replace lotka n=0 mean=None LCB=-1.0 UCB=1.0
+  replace sphere n=0 mean=None LCB=-1.0 UCB=1.0
+  replace rosenbrock n=0 mean=None LCB=-1.0 UCB=1.0
+  replace worst_LCB=-1.0 span=2.0 eligible=False
+  point logistic n=0 mean=None LCB=-1.0 UCB=1.0
+  point lotka n=0 mean=None LCB=-1.0 UCB=1.0
+  point sphere n=1 mean=-0.031079048842299062 LCB=-1.0 UCB=1.0
+  point rosenbrock n=1 mean=0.0 LCB=-1.0 UCB=1.0
+  point worst_LCB=-1.0 span=2.0 eligible=False
+  delete logistic n=0 mean=None LCB=-1.0 UCB=1.0
+  delete lotka n=0 mean=None LCB=-1.0 UCB=1.0
+  delete sphere n=0 mean=None LCB=-1.0 UCB=1.0
+  delete rosenbrock n=0 mean=None LCB=-1.0 UCB=1.0
+  delete worst_LCB=-1.0 span=2.0 eligible=False
+  crossover logistic n=0 mean=None LCB=-1.0 UCB=1.0
+  crossover lotka n=0 mean=None LCB=-1.0 UCB=1.0
+  crossover sphere n=0 mean=None LCB=-1.0 UCB=1.0
+  crossover rosenbrock n=0 mean=None LCB=-1.0 UCB=1.0
+  crossover worst_LCB=-1.0 span=2.0 eligible=False
+  restart logistic n=0 mean=None LCB=0.0 UCB=0.0
+  restart lotka n=0 mean=None LCB=0.0 UCB=0.0
+  restart sphere n=0 mean=None LCB=0.0 UCB=0.0
+  restart rosenbrock n=0 mean=None LCB=0.0 UCB=0.0
+context=(('replace', 'point', 'delete', 'crossover', 'restart'), 2, 1); diagnostics={'eligible': 0, 'robust_gain': 0.0}
+  replace logistic n=0 mean=None LCB=-1.0 UCB=1.0
+  replace lotka n=1 mean=0.0 LCB=-1.0 UCB=1.0
+  replace sphere n=0 mean=None LCB=-1.0 UCB=1.0
+  replace rosenbrock n=0 mean=None LCB=-1.0 UCB=1.0
+  replace worst_LCB=-1.0 span=2.0 eligible=False
+  point logistic n=1 mean=0.0 LCB=-1.0 UCB=1.0
+  point lotka n=2 mean=0.0 LCB=-1.0 UCB=1.0
+  point sphere n=0 mean=None LCB=-1.0 UCB=1.0
+  point rosenbrock n=0 mean=None LCB=-1.0 UCB=1.0
+  point worst_LCB=-1.0 span=2.0 eligible=False
+  delete logistic n=0 mean=None LCB=-1.0 UCB=1.0
+  delete lotka n=2 mean=0.01575696588274217 LCB=-1.0 UCB=1.0
+  delete sphere n=0 mean=None LCB=-1.0 UCB=1.0
+  delete rosenbrock n=0 mean=None LCB=-1.0 UCB=1.0
+  delete worst_LCB=-1.0 span=2.0 eligible=False
+  crossover logistic n=1 mean=0.0 LCB=-1.0 UCB=1.0
+  crossover lotka n=1 mean=0.0 LCB=-1.0 UCB=1.0
+  crossover sphere n=1 mean=0.0 LCB=-1.0 UCB=1.0
+  crossover rosenbrock n=0 mean=None LCB=-1.0 UCB=1.0
+  crossover worst_LCB=-1.0 span=2.0 eligible=False
+  restart logistic n=0 mean=None LCB=0.0 UCB=0.0
+  restart lotka n=0 mean=None LCB=0.0 UCB=0.0
+  restart sphere n=0 mean=None LCB=0.0 UCB=0.0
+  restart rosenbrock n=0 mean=None LCB=0.0 UCB=0.0
+context=(('replace', 'point', 'delete', 'crossover', 'restart'), 3, 1); diagnostics={'eligible': 0, 'robust_gain': 0.0}
+  replace logistic n=0 mean=None LCB=-1.0 UCB=1.0
+  replace lotka n=0 mean=None LCB=-1.0 UCB=1.0
+  replace sphere n=0 mean=None LCB=-1.0 UCB=1.0
+  replace rosenbrock n=0 mean=None LCB=-1.0 UCB=1.0
+  replace worst_LCB=-1.0 span=2.0 eligible=False
+  point logistic n=0 mean=None LCB=-1.0 UCB=1.0
+  point lotka n=0 mean=None LCB=-1.0 UCB=1.0
+  point sphere n=0 mean=None LCB=-1.0 UCB=1.0
+  point rosenbrock n=0 mean=None LCB=-1.0 UCB=1.0
+  point worst_LCB=-1.0 span=2.0 eligible=False
+  delete logistic n=0 mean=None LCB=-1.0 UCB=1.0
+  delete lotka n=1 mean=0.0 LCB=-1.0 UCB=1.0
+  delete sphere n=0 mean=None LCB=-1.0 UCB=1.0
+  delete rosenbrock n=0 mean=None LCB=-1.0 UCB=1.0
+  delete worst_LCB=-1.0 span=2.0 eligible=False
+  crossover logistic n=0 mean=None LCB=-1.0 UCB=1.0
+  crossover lotka n=0 mean=None LCB=-1.0 UCB=1.0
+  crossover sphere n=0 mean=None LCB=-1.0 UCB=1.0
+  crossover rosenbrock n=0 mean=None LCB=-1.0 UCB=1.0
+  crossover worst_LCB=-1.0 span=2.0 eligible=False
+  restart logistic n=0 mean=None LCB=0.0 UCB=0.0
+  restart lotka n=0 mean=None LCB=0.0 UCB=0.0
+  restart sphere n=0 mean=None LCB=0.0 UCB=0.0
+  restart rosenbrock n=0 mean=None LCB=0.0 UCB=0.0
+context=(('replace', 'point', 'delete', 'restart'), 1, 0); diagnostics={'eligible': 0, 'robust_gain': 0.0}
+  replace logistic n=0 mean=None LCB=-1.0 UCB=1.0
+  replace lotka n=0 mean=None LCB=-1.0 UCB=1.0
+  replace sphere n=0 mean=None LCB=-1.0 UCB=1.0
+  replace rosenbrock n=1 mean=0.0 LCB=-1.0 UCB=1.0
+  replace worst_LCB=-1.0 span=2.0 eligible=False
+  point logistic n=0 mean=None LCB=-1.0 UCB=1.0
+  point lotka n=0 mean=None LCB=-1.0 UCB=1.0
+  point sphere n=0 mean=None LCB=-1.0 UCB=1.0
+  point rosenbrock n=1 mean=0.0 LCB=-1.0 UCB=1.0
+  point worst_LCB=-1.0 span=2.0 eligible=False
+  delete logistic n=0 mean=None LCB=-1.0 UCB=1.0
+  delete lotka n=0 mean=None LCB=-1.0 UCB=1.0
+  delete sphere n=0 mean=None LCB=-1.0 UCB=1.0
+  delete rosenbrock n=1 mean=0.0 LCB=-1.0 UCB=1.0
+  delete worst_LCB=-1.0 span=2.0 eligible=False
+  restart logistic n=0 mean=None LCB=0.0 UCB=0.0
+  restart lotka n=0 mean=None LCB=0.0 UCB=0.0
+  restart sphere n=0 mean=None LCB=0.0 UCB=0.0
+  restart rosenbrock n=0 mean=None LCB=0.0 UCB=0.0
+context=(('replace', 'point', 'delete', 'restart'), 1, 1); diagnostics={'eligible': 0, 'robust_gain': 0.0}
+  replace logistic n=0 mean=None LCB=-1.0 UCB=1.0
+  replace lotka n=0 mean=None LCB=-1.0 UCB=1.0
+  replace sphere n=0 mean=None LCB=-1.0 UCB=1.0
+  replace rosenbrock n=0 mean=None LCB=-1.0 UCB=1.0
+  replace worst_LCB=-1.0 span=2.0 eligible=False
+  point logistic n=0 mean=None LCB=-1.0 UCB=1.0
+  point lotka n=0 mean=None LCB=-1.0 UCB=1.0
+  point sphere n=0 mean=None LCB=-1.0 UCB=1.0
+  point rosenbrock n=0 mean=None LCB=-1.0 UCB=1.0
+  point worst_LCB=-1.0 span=2.0 eligible=False
+  delete logistic n=1 mean=0.0 LCB=-1.0 UCB=1.0
+  delete lotka n=0 mean=None LCB=-1.0 UCB=1.0
+  delete sphere n=0 mean=None LCB=-1.0 UCB=1.0
+  delete rosenbrock n=0 mean=None LCB=-1.0 UCB=1.0
+  delete worst_LCB=-1.0 span=2.0 eligible=False
+  restart logistic n=0 mean=None LCB=0.0 UCB=0.0
+  restart lotka n=0 mean=None LCB=0.0 UCB=0.0
+  restart sphere n=0 mean=None LCB=0.0 UCB=0.0
+  restart rosenbrock n=0 mean=None LCB=0.0 UCB=0.0
+context=(('replace', 'point', 'restart'), 1, 0); diagnostics={'eligible': 0, 'robust_gain': 0.0}
+  replace logistic n=0 mean=None LCB=-1.0 UCB=1.0
+  replace lotka n=0 mean=None LCB=-1.0 UCB=1.0
+  replace sphere n=1 mean=0.0 LCB=-1.0 UCB=1.0
+  replace rosenbrock n=2 mean=0.0 LCB=-1.0 UCB=1.0
+  replace worst_LCB=-1.0 span=2.0 eligible=False
+  point logistic n=0 mean=None LCB=-1.0 UCB=1.0
+  point lotka n=0 mean=None LCB=-1.0 UCB=1.0
+  point sphere n=3 mean=0.0 LCB=-1.0 UCB=1.0
+  point rosenbrock n=4 mean=0.0 LCB=-1.0 UCB=1.0
+  point worst_LCB=-1.0 span=2.0 eligible=False
+  restart logistic n=0 mean=None LCB=0.0 UCB=0.0
+  restart lotka n=0 mean=None LCB=0.0 UCB=0.0
+  restart sphere n=0 mean=None LCB=0.0 UCB=0.0
+  restart rosenbrock n=0 mean=None LCB=0.0 UCB=0.0
+context=(('replace', 'point', 'restart'), 1, 1); diagnostics={'eligible': 0, 'robust_gain': 0.0}
+  replace logistic n=3 mean=0.0 LCB=-1.0 UCB=1.0
+  replace lotka n=1 mean=0.0 LCB=-1.0 UCB=1.0
+  replace sphere n=0 mean=None LCB=-1.0 UCB=1.0
+  replace rosenbrock n=0 mean=None LCB=-1.0 UCB=1.0
+  replace worst_LCB=-1.0 span=2.0 eligible=False
+  point logistic n=3 mean=-0.018011695845395304 LCB=-1.0 UCB=1.0
+  point lotka n=1 mean=-0.020328337926572404 LCB=-1.0 UCB=1.0
+  point sphere n=0 mean=None LCB=-1.0 UCB=1.0
+  point rosenbrock n=0 mean=None LCB=-1.0 UCB=1.0
+  point worst_LCB=-1.0 span=2.0 eligible=False
+  restart logistic n=0 mean=None LCB=0.0 UCB=0.0
+  restart lotka n=0 mean=None LCB=0.0 UCB=0.0
+  restart sphere n=0 mean=None LCB=0.0 UCB=0.0
+  restart rosenbrock n=0 mean=None LCB=0.0 UCB=0.0
+observed LCB range=-1.0, -1.0; largest cell n=4
+best-case radius=2.188033761801231; best-case LCB=-1.0; necessary n per cell for span <= tolerance even at mean=1: 7660
+proposed probabilities: {}
+context strata=9, causal-invariance proposals=0
+validation gate: NOT RUN (no eligible causal-invariant proposal; all methods skip validation); independent policy LCBs=N/A
+validation charged work: {"Random Symbolic Search": 0, "Fixed-Policy GP": 0, "Full SELC": 0}
+policy committed=False; transferred contexts=0
+action order: ('replace', 'point', 'delete', 'crossover', 'restart')
+fallback probabilities: [0.2, 0.2, 0.2, 0.2, 0.2]
+committed probabilities: {}
+effective legal probabilities: (('replace', 'point', 'crossover', 'restart'), 2, 0) {'replace': 0.25, 'point': 0.25, 'crossover': 0.25, 'restart': 0.25}
+effective legal probabilities: (('replace', 'point', 'crossover', 'restart'), 2, 1) {'replace': 0.25, 'point': 0.25, 'crossover': 0.25, 'restart': 0.25}
+effective legal probabilities: (('replace', 'point', 'delete', 'crossover', 'restart'), 2, 0) {'replace': 0.2, 'point': 0.2, 'delete': 0.2, 'crossover': 0.2, 'restart': 0.2}
+effective legal probabilities: (('replace', 'point', 'delete', 'crossover', 'restart'), 2, 1) {'replace': 0.2, 'point': 0.2, 'delete': 0.2, 'crossover': 0.2, 'restart': 0.2}
+effective legal probabilities: (('replace', 'point', 'delete', 'crossover', 'restart'), 3, 1) {'replace': 0.2, 'point': 0.2, 'delete': 0.2, 'crossover': 0.2, 'restart': 0.2}
+effective legal probabilities: (('replace', 'point', 'delete', 'restart'), 1, 0) {'replace': 0.25, 'point': 0.25, 'delete': 0.25, 'restart': 0.25}
+effective legal probabilities: (('replace', 'point', 'delete', 'restart'), 1, 1) {'replace': 0.25, 'point': 0.25, 'delete': 0.25, 'restart': 0.25}
+effective legal probabilities: (('replace', 'point', 'restart'), 1, 0) {'replace': 0.3333333333333333, 'point': 0.3333333333333333, 'restart': 0.3333333333333333}
+effective legal probabilities: (('replace', 'point', 'restart'), 1, 1) {'replace': 0.3333333333333333, 'point': 0.3333333333333333, 'restart': 0.3333333333333333}
+deployment: frozen policy, no cross-task updates or final-test feedback
+deployment completed: Random Symbolic Search; elapsed=17.614
+deployment completed: Fixed-Policy GP; elapsed=21.126
+deployment completed: Full SELC; elapsed=24.663
+Random Symbolic Search: {"successes": 4, "tasks": 16, "success_rate": 0.25, "mean_capped_work": 76554.25, "mean_capped_attempts": 82.062, "negative_transfer_rate_vs_fixed_gp": 0.125, "total_actual_work": 185200, "counters": {"N_attempt": 1126, "N_f": 37184, "N_ODE": 18080, "N_AST": 128810}}
+Fixed-Policy GP: {"successes": 4, "tasks": 16, "success_rate": 0.25, "mean_capped_work": 77003.938, "mean_capped_attempts": 83.688, "negative_transfer_rate_vs_fixed_gp": 0, "total_actual_work": 206008, "counters": {"N_attempt": 1319, "N_f": 48561, "N_ODE": 27334, "N_AST": 128794}}
+Full SELC: {"successes": 4, "tasks": 16, "success_rate": 0.25, "mean_capped_work": 77003.938, "mean_capped_attempts": 83.688, "negative_transfer_rate_vs_fixed_gp": 0, "total_actual_work": 206008, "counters": {"N_attempt": 1319, "N_f": 48561, "N_ODE": 27334, "N_AST": 128794}}
+per-family successes (Random / GP / SELC):
+  logistic: 3/4 / 4/4 / 4/4
+  lotka: 0/4 / 0/4 / 0/4
+  sphere: 1/4 / 0/4 / 0/4
+  rosenbrock: 0/4 / 0/4 / 0/4
+paired test records (family, task_seed, method, success, capped_work, capped_attempts):
+  ('logistic', 13000): Random Symbolic Search=1,2011,15 | Fixed-Policy GP=1,14924,78 | Full SELC=1,14924,78
+  ('logistic', 13001): Random Symbolic Search=0,100000,96 | Fixed-Policy GP=1,10900,70 | Full SELC=1,10900,70
+  ('logistic', 13002): Random Symbolic Search=1,10603,65 | Fixed-Policy GP=1,5711,37 | Full SELC=1,5711,37
+  ('logistic', 13003): Random Symbolic Search=1,528,2 | Fixed-Policy GP=1,528,2 | Full SELC=1,528,2
+  ('lotka', 13000): Random Symbolic Search=0,100000,96 | Fixed-Policy GP=0,100000,96 | Full SELC=0,100000,96
+  ('lotka', 13001): Random Symbolic Search=0,100000,96 | Fixed-Policy GP=0,100000,96 | Full SELC=0,100000,96
+  ('lotka', 13002): Random Symbolic Search=0,100000,96 | Fixed-Policy GP=0,100000,96 | Full SELC=0,100000,96
+  ('lotka', 13003): Random Symbolic Search=0,100000,96 | Fixed-Policy GP=0,100000,96 | Full SELC=0,100000,96
+  ('sphere', 13000): Random Symbolic Search=0,100000,96 | Fixed-Policy GP=0,100000,96 | Full SELC=0,100000,96
+  ('sphere', 13001): Random Symbolic Search=0,100000,96 | Fixed-Policy GP=0,100000,96 | Full SELC=0,100000,96
+  ('sphere', 13002): Random Symbolic Search=1,11726,79 | Fixed-Policy GP=0,100000,96 | Full SELC=0,100000,96
+  ('sphere', 13003): Random Symbolic Search=0,100000,96 | Fixed-Policy GP=0,100000,96 | Full SELC=0,100000,96
+  ('rosenbrock', 13000): Random Symbolic Search=0,100000,96 | Fixed-Policy GP=0,100000,96 | Full SELC=0,100000,96
+  ('rosenbrock', 13001): Random Symbolic Search=0,100000,96 | Fixed-Policy GP=0,100000,96 | Full SELC=0,100000,96
+  ('rosenbrock', 13002): Random Symbolic Search=0,100000,96 | Fixed-Policy GP=0,100000,96 | Full SELC=0,100000,96
+  ('rosenbrock', 13003): Random Symbolic Search=0,100000,96 | Fixed-Policy GP=0,100000,96 | Full SELC=0,100000,96
+total charged work (train + validation + actual test): {"Random Symbolic Search": 515637, "Fixed-Policy GP": 559502, "Full SELC": 1049005}
+method | success | capped mean work | NTR vs GP | train+validation charged | test actual
+Random Symbolic Search | 4/16 (25.00%) | 76554.250 | 12.50% | 330437 | 185200
+Fixed-Policy GP | 4/16 (25.00%) | 77003.938 | 0.00% | 353494 | 206008
+Full SELC | 4/16 (25.00%) | 77003.938 | 0.00% | 842997 | 206008
+meta overhead charged vs GP: 489503
+meta overhead actual vs GP: 41565
+elapsed_seconds=24.664
+Interpretation: zero observed negative transfer under fallback is not proof of safe transfer or self-evolution.

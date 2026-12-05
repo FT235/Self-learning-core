@@ -1,0 +1,16 @@
+Lotka: 20 trajectories, 4 tasks, 0 successes; every terminal capped cost=100000.
+H reward mean_arm_score mean_abs_paired_contrast nonzero_contrasts_of_16 terminal_rho
+8 TWED 0.007999242 0.007045622 11 UNIDENTIFIABLE
+8 RPDR 0.020269274 0.027640598 8 UNIDENTIFIABLE
+24 TWED 0.027467839 0.018650096 14 UNIDENTIFIABLE
+24 RPDR 0.026753774 0.023562083 11 UNIDENTIFIABLE
+48 TWED 0.044626273 0.024184868 16 UNIDENTIFIABLE
+48 RPDR 0.017597379 0.016392534 12 UNIDENTIFIABLE
+Finite error snapshots and median best-so-far selection MSE across all 20 Lotka runs:
+8 20 0.01975529647789142
+24 20 0.007847492760236805
+48 20 0.004696069305713582
+96 20 0.003392788037657986
+All trajectory records have 96 observed attempts: True
+Distinct tasks: 16
+No additional discovery evaluations performed.
